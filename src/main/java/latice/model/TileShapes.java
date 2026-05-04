@@ -1,6 +1,6 @@
 package latice.model;
 
-public enum Shapes {
+public enum TileShapes {
 	FEATHER,
 	BIRD,
 	TURTLE,

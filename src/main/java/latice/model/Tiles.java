@@ -2,21 +2,24 @@ package latice.model;
 
 public class Tiles {
 
-	private Colors tileColors;
-	private Shapes tileShapes;
+	private TileColors colors;
+	private TileShapes shapes;
 	
 	
-	public Tiles(Colors tileColors, Shapes tileShapes) {
-		this.tileColors = tileColors;
-		this.tileShapes = tileShapes;
+	public Tiles(TileColors colors, TileShapes shapes) {
+		super();
+		this.colors = colors;
+		this.shapes = shapes;
 	}
-	
-	public Colors getTileColors() {
-		return tileColors;
+
+
+	public TileColors getColors() {
+		return colors;
 	}
-	
-	public Shapes getTileShapes() {
-		return tileShapes;
+
+
+	public TileShapes getShapes() {
+		return shapes;
 	}
 	
 }

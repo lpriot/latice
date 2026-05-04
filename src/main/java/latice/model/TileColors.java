@@ -1,6 +1,6 @@
 package latice.model;
 
-public enum Colors {
+public enum TileColors {
 	YELLOW,
 	NAVY,
 	MAGENTA,
