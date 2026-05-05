@@ -1,5 +1,7 @@
 package latice.model;
 
+import java.util.Arrays;
+
 public class TilesRack {
 	
 	private int tilesNumber;
@@ -18,6 +20,11 @@ public class TilesRack {
 
 	public void setTiles(Tiles[] tiles) {
 		this.tiles = tiles;
+	}
+
+	@Override
+	public String toString() {
+		return "TilesRack [tilesNumber=" + tilesNumber + ", tiles=" + Arrays.toString(tiles) + ", number of tiles remaining in the deck=" + deck.tilesNumber + "]";
 	}
 	
 

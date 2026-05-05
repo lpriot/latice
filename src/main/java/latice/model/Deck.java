@@ -4,7 +4,7 @@ import java.util.ArrayList;
 
 public class Deck {
 	
-	private int tilesNumber;
+	public int tilesNumber;
 	private ArrayList<Tiles> tiles;
 	
 	public Deck(int tilesNumber, ArrayList<Tiles> tiles) {
