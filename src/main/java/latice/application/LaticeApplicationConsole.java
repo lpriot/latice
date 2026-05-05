@@ -18,10 +18,6 @@ public class LaticeApplicationConsole {
 		for (TileColors colors : TileColors.values()) {
 			for (TileShapes shapes : TileShapes.values()) {
 				orderedTiles.add(new Tiles(colors,shapes));
-			}
-		}
-		for (TileColors colors : TileColors.values()) {
-			for (TileShapes shapes : TileShapes.values()) {
 				orderedTiles.add(new Tiles(colors,shapes));
 			}
 		}
