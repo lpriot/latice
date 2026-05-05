@@ -13,7 +13,7 @@ public class TilesRack {
 	}
 
 	public Tiles[] getTiles() {
-		return tiles;
+		return this.tiles;
 	}
 
 	public void setTiles(Tiles[] tiles) {

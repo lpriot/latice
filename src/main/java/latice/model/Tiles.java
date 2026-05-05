@@ -7,7 +7,6 @@ public class Tiles {
 	
 	
 	public Tiles(TileColors colors, TileShapes shapes) {
-		super();
 		this.colors = colors;
 		this.shapes = shapes;
 	}
