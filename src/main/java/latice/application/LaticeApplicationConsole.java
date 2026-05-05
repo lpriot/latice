@@ -19,7 +19,7 @@ public class LaticeApplicationConsole {
 		ArrayList<Tiles> tilesPlayerTwo = new ArrayList<>();
 		Random random = new Random();
 		
-		//tiles initialisation
+		//tiles initialisation of all tiles
 		for (TileColors colors : TileColors.values()) {
 			for (TileShapes shapes : TileShapes.values()) {
 				orderedTiles.add(new Tiles(colors,shapes));
@@ -27,18 +27,22 @@ public class LaticeApplicationConsole {
 			}
 		}
 		
-		//tiles shuffle
+		//tiles shuffle to randomise game
 		for (int i = 1 ; i <= 72;i++) {
 			int rand = random.nextInt(orderedTiles.size());
 			shuffledTiles.add(orderedTiles.get(rand));
 			orderedTiles.remove(rand);
 		}
 		
-		for (Tiles tile : shuffledTiles) {
-			System.out.println(tile.toString());
+		//cut to make two decks
+		for(int i=0;i<72;i++) {
+			if(i<=35) {
+				tilesPlayerOne.add(shuffledTiles.get(i));
+			}
+			else {
+				tilesPlayerTwo.add(shuffledTiles.get(i));
+			}
 		}
-		System.out.println(shuffledTiles.size());
-		
 		
 	}
 
