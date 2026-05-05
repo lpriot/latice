@@ -1,16 +1,18 @@
 package latice.model;
 
+import java.util.ArrayList;
+
 public class Deck {
 	
 	private int tilesNumber;
-	private Tiles tiles[];
+	private ArrayList<Tiles> tiles;
 	
-	public Deck(int tilesNumber, Tiles[] tiles) {
+	public Deck(int tilesNumber, ArrayList<Tiles> tiles) {
 		this.tilesNumber = tilesNumber;
 		this.tiles = tiles;
 	}
 
-	public Tiles[] getTiles() {
+	public ArrayList<Tiles> getTiles() {
 		return tiles;
 	}
 	

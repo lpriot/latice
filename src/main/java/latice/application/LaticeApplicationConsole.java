@@ -3,6 +3,7 @@ package latice.application;
 import java.util.ArrayList;
 import java.util.Random;
 
+import latice.model.Deck;
 import latice.model.TileColors;
 import latice.model.TileShapes;
 import latice.model.Tiles;
@@ -13,6 +14,9 @@ public class LaticeApplicationConsole {
 		System.out.println("-------------------------------------------------------");
 		System.out.println("-- Bienvenue dans notre magnifique jeu de latice ! --");
 		System.out.println("-------------------------------------------------------");
+
+		Deck deckPlayerOne;
+		Deck deckPlayerTwo;
 		ArrayList<Tiles> orderedTiles= new ArrayList<>();		
 		ArrayList<Tiles> shuffledTiles= new ArrayList<>();
 		ArrayList<Tiles> tilesPlayerOne = new ArrayList<>();
@@ -44,6 +48,9 @@ public class LaticeApplicationConsole {
 			}
 		}
 		
+		//creation decks
+		deckPlayerOne = new Deck(tilesPlayerOne.size(),tilesPlayerOne);
+		deckPlayerTwo = new Deck(tilesPlayerTwo.size(),tilesPlayerTwo);
 	}
 
 }
