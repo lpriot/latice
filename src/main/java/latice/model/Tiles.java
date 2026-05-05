@@ -2,6 +2,12 @@ package latice.model;
 
 public class Tiles {
 
+	@Override
+	public String toString() {
+		return "Tiles [colors=" + colors + ", shapes=" + shapes + "]";
+	}
+
+
 	private TileColors colors;
 	private TileShapes shapes;
 	

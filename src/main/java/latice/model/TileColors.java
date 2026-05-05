@@ -6,5 +6,5 @@ public enum TileColors {
 	MAGENTA,
 	RED,
 	GREEN,
-	TEA;
+	TEAL;
 }
