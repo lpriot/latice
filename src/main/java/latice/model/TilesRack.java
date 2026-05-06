@@ -1,6 +1,8 @@
 package latice.model;
 
+import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.List;
 
 public class TilesRack {
 	
@@ -40,6 +42,7 @@ public class TilesRack {
 	    for (int i = 0; i < this.tiles.length; i++) {
 	        if (this.tiles[i] == null) {
 	            this.tiles[i] = tile;
+	            return;
 	        }
 	    }
 	}
@@ -54,6 +57,16 @@ public class TilesRack {
 				rack.addTile(tile);
 			/*}
 		}*/
+	}
+	
+	public void fillRack (Deck deck, TilesRack rack) {
+		ArrayList<Tiles> tilesExchange = new ArrayList<>();
+		for (int i = 0; i < this.tiles.length; i++) {
+			tilesExchange.add(rack.tiles[i]);
+			rack.tiles[i] = deck.getTiles().get(0);
+			deck.rmFirstTile();
+		}
+		deck.setTiles(tilesExchange);
 	}
 	
 
