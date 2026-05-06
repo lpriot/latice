@@ -27,5 +27,34 @@ public class TilesRack {
 		return "TilesRack [tilesNumber=" + tilesNumber + ", tiles=" + Arrays.toString(tiles) + ", number of tiles remaining in the deck=" + deck.tilesNumber + "]";
 	}
 	
+	public boolean isEmpty() {
+		for (int i = 0; i < 5; i++) {
+			if (this.tiles[i] != null) return false;
+		}
+		return true;
+	}
+	
+	
+	
+	public void addTile(Tiles tile) {
+	    for (int i = 0; i < this.tiles.length; i++) {
+	        if (this.tiles[i] == null) {
+	            this.tiles[i] = tile;
+	        }
+	    }
+	}
+
+	public void pick (Deck deck, TilesRack rack) {
+		/*throws EmptyDeckException {
+			if (deck.getTilesNumber() <= 0)
+				throws new EmptyDeckException;
+			else {*/
+				Tiles tile = deck.getTiles().get(0);
+				deck.rmFirstTile();
+				rack.addTile(tile);
+			/*}
+		}*/
+	}
+	
 
 }
