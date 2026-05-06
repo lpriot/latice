@@ -1,9 +1,9 @@
 package latice.model;
 
 public enum Type {
-	SUN("u\263c"),
-	SEA("u\1f30a"),
-	MOON("u\1f315");
+	SUN("☀"),
+	SEA("🌊"),
+	MOON("🌕");
 	
 	private String code;
 	

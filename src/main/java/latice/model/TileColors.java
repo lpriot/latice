@@ -1,12 +1,12 @@
 package latice.model;
 
 public enum TileColors {
-	YELLOW("\e[32mY\e[0m"),
-	NAVY("\e[34m"+"N"+"\e[0m"),
-	MAGENTA("\e[35m"+"M"+"\e[0m"),
-	RED("\e[31m"+"R"+"\e[0m"),
-	GREEN,
-	TEAL;
+	YELLOW("\u001B[33m"+"Y"+"\u001B[0m"),
+	NAVY("\u001B[34m"+"N"+"\u001B[0m"),
+	MAGENTA("\u001B[95m"+"M"+"\u001B[0m"),
+	RED("\u001B[31m"+"R"+"\u001B[0m"),
+	GREEN("\u001B[32m"+"G"+"\u001B[0m"),
+	TEAL("\u001B[36m"+"T"+"\u001B[0m");
 
 	private String code;
 	
