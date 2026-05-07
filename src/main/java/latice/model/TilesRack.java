@@ -43,14 +43,17 @@ public class TilesRack {
 	    }
 	}
 
-	public void pick (Deck deck, TilesRack rack) {
+	public void pick (Deck deck) {
 		/*throws EmptyDeckException {
 			if (deck.getTilesNumber() <= 0)
 				throws new EmptyDeckException;
 			else {*/
-				Tiles tile = deck.getTiles().get(0);
-				deck.rmFirstTile();
-				rack.addTile(tile);
+				for (int i = 0; i < 5-this.tilesNumber; i++) {
+					Tiles tile = deck.getTiles().get(0);
+					deck.rmFirstTile();
+					addTile(tile);
+				}
+				this.tilesNumber = this.tiles.size();
 			/*}
 		}*/
 	}
