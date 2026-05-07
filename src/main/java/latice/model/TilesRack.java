@@ -8,9 +8,7 @@ public class TilesRack {
 	private ArrayList<Tiles> tiles;
 	private Deck deck;
 	
-	public TilesRack(int tilesNumber, ArrayList<Tiles> tiles, Deck deck) {
-		this.tilesNumber = tilesNumber;
-		this.tiles = tiles;
+	public TilesRack(Deck deck) {
 		this.deck = deck;
 	}
 
