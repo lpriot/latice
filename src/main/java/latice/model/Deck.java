@@ -4,8 +4,8 @@ import java.util.ArrayList;
 
 public class Deck {
 	
-	private int tilesNumber;
-	private ArrayList<Tiles> tiles;
+	public int tilesNumber;
+	public ArrayList<Tiles> tiles;
 	
 	public Deck(int tilesNumber, ArrayList<Tiles> tiles) {
 		this.tilesNumber = tilesNumber;
