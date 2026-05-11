@@ -43,7 +43,7 @@ public class TilesRack {
 	    }
 	}
 
-	public void pick (Deck deck) {
+	public void pick () {
 		/*throws EmptyDeckException {
 			if (deck.getTilesNumber() <= 0)
 				throws new EmptyDeckException;
@@ -58,7 +58,7 @@ public class TilesRack {
 		}*/
 	}
 	
-	public void fillRack (Deck deck) {
+	public void fillRack () {
 		ArrayList<Tiles> tilesExchange = new ArrayList<>();
 		for (int i = 0; i < this.tiles.size(); i++) {
 			tilesExchange.add(this.tiles.get(i));
