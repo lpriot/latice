@@ -89,10 +89,6 @@ public class GameBoard {
 
         return list.toArray(new Position[0]);
     }
-    /********** 
-     * For a litle implementation test
-     * attention, it is important to uncomment everything so that the unit test works
-     **********
  
     public void printBoard() {
         for (int i = 0; i < heightSize; i++) {
@@ -118,9 +114,4 @@ public class GameBoard {
         }
     }
 
-
-    public static void main(String[] args) {
-        GameBoard board = new GameBoard(9, 9);
-        board.printBoard();
-    } **/
 }
