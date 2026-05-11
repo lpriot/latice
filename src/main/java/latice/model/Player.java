@@ -1,7 +1,7 @@
 package latice.model;
 
 public class Player {
-	
+
 	private TilesRack tilesRack;
 	private int points;
 	private int idPlayer;
@@ -18,6 +18,14 @@ public class Player {
 
 	public void setPoints(int points) {
 		this.points = points;
+	}
+	
+	public TilesRack getTilesRack() {
+		return tilesRack;
+	}
+
+	public int getIdPlayer() {
+		return idPlayer;
 	}
 	
 	public void exchange() {
