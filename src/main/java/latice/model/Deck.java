@@ -26,7 +26,7 @@ public class Deck {
 
 	public void rmFirstTile() {
 		this.tiles.remove(0);
-		
+		this.tilesNumber --;
 	}
 	
 
