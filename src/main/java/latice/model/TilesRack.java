@@ -34,15 +34,8 @@ public class TilesRack {
 		return true;
 	}
 	
-	
-	
 	public void addTile(Tiles tile) {
-	    for (int i = 0; i < this.tiles.size(); i++) {
-	        if (this.tiles.get(i) == null) {
-	            this.tiles.set(i, tile);
-	            return;
-	        }
-	    }
+		tiles.add(tile);
 	}
 
 	public void pick () {
