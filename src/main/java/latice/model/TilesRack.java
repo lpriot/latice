@@ -10,6 +10,8 @@ public class TilesRack {
 	
 	public TilesRack(Deck deck) {
 		this.deck = deck;
+		this.tilesNumber = tiles.size();
+		this.tiles = new ArrayList<>();
 	}
 
 	public ArrayList<Tiles>  getTiles() {
