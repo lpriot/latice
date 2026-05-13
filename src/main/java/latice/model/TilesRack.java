@@ -24,7 +24,7 @@ public class TilesRack {
 
 	@Override
 	public String toString() {
-		return "TilesRack [tilesNumber=" + tilesNumber + ", tiles=" + tiles.toString() + ", number of tiles remaining in the deck=" + deck.getTilesNumber() + "]";
+		return "TilesRack [tilesNumber=" + tilesNumber + ", \ntiles=" + tiles.toString() + ", \nnumber of tiles remaining in the deck=" + deck.getTilesNumber() + "]";
 	}
 	
 	public boolean isEmpty() {

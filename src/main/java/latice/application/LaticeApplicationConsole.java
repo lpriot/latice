@@ -48,7 +48,17 @@ public class LaticeApplicationConsole {
 		playerOne = new Player(rackPlayerOne,playerOnePoints,playerOneId);
 		playerTwo = new Player(rackPlayerTwo,playerTwoPoints,playerTwoId);
 		
-		
+		System.out.println("");
+		System.out.println("-------------------------------------------------------");
+		System.out.println("------------- Rack player one ------------------------");
+		System.out.println("-------------------------------------------------------");
+		System.out.println(rackPlayerOne.toString());
+		System.out.println("");
+		System.out.println("-------------------------------------------------------");
+		System.out.println("------------- Rack player two ------------------------");
+		System.out.println("-------------------------------------------------------");
+		System.out.println(rackPlayerTwo.toString());
+		System.out.println("");
 	}
 
 }

@@ -4,7 +4,7 @@ public class Tiles {
 
 	@Override
 	public String toString() {
-		return "Tiles [colors=" + colors + ", shapes=" + shapes + "]";
+		return "\n	Tiles [colors=" + colors.code() + ", shapes=" + shapes.code() + "]";
 	}
 
 
