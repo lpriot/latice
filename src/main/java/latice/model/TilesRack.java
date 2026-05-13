@@ -10,7 +10,7 @@ public class TilesRack {
 	
 	public TilesRack(Deck deck) {
 		this.deck = deck;
-		this.tilesNumber = tiles.size();
+		this.tilesNumber = 0;
 		this.tiles = new ArrayList<>();
 	}
 
@@ -28,10 +28,7 @@ public class TilesRack {
 	}
 	
 	public boolean isEmpty() {
-		for (int i = 0; i < 5; i++) {
-			if (this.tiles.get(i) != null) return false;
-		}
-		return true;
+		return this.tiles.isEmpty();
 	}
 	
 	public void addTile(Tiles tile) {
