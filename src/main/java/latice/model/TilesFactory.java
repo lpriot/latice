@@ -29,7 +29,7 @@ public class TilesFactory {
         return shuffled;
     }
 
-    public static Deck[] splitIntoDecks(ArrayList<Tiles> shuffledTiles) {
+    public static void splitIntoDecks(ArrayList<Tiles> shuffledTiles, Deck deckOne, Deck deckTwo) {
         int total = shuffledTiles.size();
         if (total % 2 != 0) {
             throw new IllegalArgumentException(
@@ -41,9 +41,8 @@ public class TilesFactory {
         ArrayList<Tiles> tilesPlayerOne = new ArrayList<>(shuffledTiles.subList(0, half));
         ArrayList<Tiles> tilesPlayerTwo = new ArrayList<>(shuffledTiles.subList(half, total));
 
-        Deck deckOne = new Deck(tilesPlayerOne.size(), tilesPlayerOne);
-        Deck deckTwo = new Deck(tilesPlayerTwo.size(), tilesPlayerTwo);
-        return new Deck[] { deckOne, deckTwo };
+        deckOne.setTiles(tilesPlayerOne);
+        deckTwo.setTiles(tilesPlayerTwo);
     }
 
     public static Tiles drawFirstTile(Deck deck) {
@@ -55,9 +54,9 @@ public class TilesFactory {
         return drawn;
     }
 
-    public static Deck[] createAndDistribute() {
+    public static void createAndDistribute(Deck deckOne, Deck deckTwo) {
         ArrayList<Tiles> ordered  = createOrderedTiles();
         ArrayList<Tiles> shuffled = shuffleTiles(ordered);
-        return splitIntoDecks(shuffled);
+        splitIntoDecks(shuffled, deckOne, deckTwo);
     }
 }

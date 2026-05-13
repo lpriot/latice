@@ -9,7 +9,6 @@ public class Deck {
 	
 	public Deck(ArrayList<Tiles> tiles) {
 		this.tilesNumber = tiles.size();
-
 		this.tiles = tiles;
 	}
 
