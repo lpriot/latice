@@ -10,6 +10,8 @@ public class TilesRack {
 	
 	public TilesRack(Deck deck) {
 		this.deck = deck;
+		this.tilesNumber = tiles.size();
+		this.tiles = new ArrayList<>();
 	}
 
 	public ArrayList<Tiles>  getTiles() {
@@ -32,18 +34,11 @@ public class TilesRack {
 		return true;
 	}
 	
-	
-	
 	public void addTile(Tiles tile) {
-	    for (int i = 0; i < this.tiles.size(); i++) {
-	        if (this.tiles.get(i) == null) {
-	            this.tiles.set(i, tile);
-	            return;
-	        }
-	    }
+		tiles.add(tile);
 	}
 
-	public void pick (Deck deck) {
+	public void pick () {
 		/*throws EmptyDeckException {
 			if (deck.getTilesNumber() <= 0)
 				throws new EmptyDeckException;
@@ -58,7 +53,7 @@ public class TilesRack {
 		}*/
 	}
 	
-	public void fillRack (Deck deck) {
+	public void fillRack () {
 		ArrayList<Tiles> tilesExchange = new ArrayList<>();
 		for (int i = 0; i < this.tiles.size(); i++) {
 			tilesExchange.add(this.tiles.get(i));
