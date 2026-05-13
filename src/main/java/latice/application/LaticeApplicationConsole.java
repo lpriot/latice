@@ -65,15 +65,15 @@ public class LaticeApplicationConsole {
 		}
 		
 		//creation decks
-		deckPlayerOne = new Deck(tilesPlayerOne.size(),tilesPlayerOne);
-		deckPlayerTwo = new Deck(tilesPlayerTwo.size(),tilesPlayerTwo);
+		deckPlayerOne = new Deck(tilesPlayerOne);
+		deckPlayerTwo = new Deck(tilesPlayerTwo);
 		
 		//creation racks
 		rackPlayerOne = new TilesRack(deckPlayerOne);
 		rackPlayerTwo = new TilesRack(deckPlayerTwo);
 		
-		rackPlayerOne.pick(deckPlayerOne);
-		rackPlayerTwo.pick(deckPlayerTwo);
+		rackPlayerOne.pick();
+		rackPlayerTwo.pick();
 		
 		//creation players
 		playerOne = new Player(rackPlayerOne,playerOnePoints,playerOneId);
