@@ -7,8 +7,9 @@ public class Deck {
 	private int tilesNumber;
 	private ArrayList<Tiles> tiles;
 	
-	public Deck(int tilesNumber, ArrayList<Tiles> tiles) {
-		this.tilesNumber = tilesNumber;
+	public Deck(ArrayList<Tiles> tiles) {
+		this.tilesNumber = tiles.size();
+
 		this.tiles = tiles;
 	}
 
@@ -26,7 +27,7 @@ public class Deck {
 
 	public void rmFirstTile() {
 		this.tiles.remove(0);
-		
+		this.tilesNumber --;
 	}
 	
 
