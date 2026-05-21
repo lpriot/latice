@@ -50,15 +50,20 @@ public class LaticeApplicationConsole {
 		
 		System.out.println("");
 		System.out.println("-------------------------------------------------------");
-		System.out.println("------------- Rack player one ------------------------");
+		System.out.println("------------- Rack player one -------------------------");
 		System.out.println("-------------------------------------------------------");
 		System.out.println(rackPlayerOne.toString());
 		System.out.println("");
 		System.out.println("-------------------------------------------------------");
-		System.out.println("------------- Rack player two ------------------------");
+		System.out.println("------------- Rack player two -------------------------");
 		System.out.println("-------------------------------------------------------");
 		System.out.println(rackPlayerTwo.toString());
 		System.out.println("");
+		System.out.println("-------------------------------------------------------");
+		System.out.println("------------- Game Board ------------------------------");
+		System.out.println("-------------------------------------------------------");
+		gameBoard.printBoard();
+		System.out.println("");
 	}
-
+	
 }
