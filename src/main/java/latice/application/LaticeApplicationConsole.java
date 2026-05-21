@@ -1,6 +1,7 @@
 package latice.application;
 
 import java.util.ArrayList;
+import java.util.Scanner;
 
 import latice.model.Deck;
 import latice.model.GameBoard;
@@ -59,6 +60,65 @@ public class LaticeApplicationConsole {
 		System.out.println("-------------------------------------------------------");
 		System.out.println(rackPlayerTwo.toString());
 		System.out.println("");
+		
+		menuDisplay();
+		System.out.println(userInput());
+	}
+	
+	public static void menuDisplay() {
+		System.out.println("");
+		System.out.println("-------------------------------------------");
+		System.out.println("------------- MENU ------------------------");
+		System.out.println("-------------------------------------------");
+		System.out.println(" 1 - PLAY A TILE ");
+		System.out.println(" 2 - BUY AN ACTION ");
+		System.out.println(" 3 - EXCHANGE YOUR RACK ");
+		System.out.println(" 4 - PASS YOUR TURN ");
+	}
+	
+	public static int userInput() {
+		int input = 0;
+		boolean validInput = false;
+		while (!validInput) {
+	        Scanner scanner = new Scanner(System.in);
+	        System.out.print("Entrez un nombre : ");
+	        if (!scanner.hasNextInt()) {
+	        	System.out.println("veuillez saisir un nombre");
+	        }
+	        else {
+	        	input = scanner.nextInt();
+		        scanner.close();
+		        if ((input > 0)&&(input<=4)) {
+		        	validInput = true;
+		        }
+	        }
+	        
+		}
+		return input;
+	}
+	
+	public static void playerAction(int playerChoice, Player player,GameBoard board) {
+		int x = 0;
+		int y = 0;
+		if (playerChoice == 1) {
+			System.out.println("choix collonne : ");
+			x = userInput();
+			System.out.println("choix ligne : ");
+			y = userInput();
+			player.play(x,y,board);
+		}
+		else if (playerChoice == 2) {
+			player.buy();
+		}
+		else if (playerChoice == 3) {
+			player.exchange();
+		}
+		else if (playerChoice == 4) {
+			player.pass();
+		}
+		else {
+			System.out.println("erreur choix du joueur incoherent");
+		}
 	}
 
 }
