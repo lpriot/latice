@@ -20,6 +20,7 @@ public class LaticeApplicationConsole {
 		GameBoard gameBoard = new GameBoard(9,9);
 		Player playerOne;
 		Player playerTwo;
+		int nbCycleMax = 20;
 		int playerOnePoints = 0;
 		int playerTwoPoints = 0;
 		final int playerOneId = 1;
@@ -65,9 +66,32 @@ public class LaticeApplicationConsole {
 		System.out.println("-------------------------------------------------------");
 		gameBoard.printBoard();
 		System.out.println("");
+		
+		for (int cycle = 1;cycle < nbCycleMax; cycle++) {
+			if ( cycle % 2 != 0) {
+				playerCycle(playerOne,gameBoard);
+			}
+			else {
+				playerCycle(playerTwo,gameBoard);
+			}
+		}
 
 		menuDisplay();
 		System.out.println(userInput());
+	}
+	
+	public static void playerCycle(Player player, GameBoard board) {
+		int choice = 0;
+		try {
+			clearConsole();
+		} catch (Exception e) {
+			e.printStackTrace();
+		}
+		board.printBoard();
+		System.out.println(player.getTilesRack().toString());
+		menuDisplay();
+		choice = userInput();
+		playerAction(choice,player,board);
 	}
 	
 	public static void menuDisplay() {
@@ -103,25 +127,33 @@ public class LaticeApplicationConsole {
 	public static void playerAction(int playerChoice, Player player,GameBoard board) {
 		int x = 0;
 		int y = 0;
-		if (playerChoice == 1) {
-			System.out.println("choix collonne : ");
-			x = userInput();
-			System.out.println("choix ligne : ");
-			y = userInput();
-			player.play(x,y,board);
-		}
-		else if (playerChoice == 2) {
-			player.buy();
-		}
-		else if (playerChoice == 3) {
-			player.exchange();
-		}
-		else if (playerChoice == 4) {
-			player.pass();
-		}
-		else {
-			System.out.println("erreur choix du joueur incoherent");
+		switch (playerChoice) {
+			case 1 :
+				System.out.println("choix colonne : ");
+				x = userInput();
+				System.out.println("choix ligne : ");
+				y = userInput();
+				player.play(x,y,board);
+			case 2 :
+				player.buy();
+			case 3 :
+				player.exchange();
+			case 4 :
+				player.pass();
+			default : 
+				System.out.println("choix invalide");
 		}
 	}
+	
+	public static void clearConsole() throws Exception {
+        // Pour Windows
+        if (System.getProperty("os.name").contains("Windows")) {
+            new ProcessBuilder("cmd", "/c", "cls").inheritIO().start().waitFor();
+        }
+        // Pour Linux/Mac
+        else {
+            new ProcessBuilder("bash", "-c", "clear").inheritIO().start().waitFor();
+        }
+    }
 
 }
