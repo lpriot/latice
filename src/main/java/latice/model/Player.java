@@ -39,9 +39,5 @@ public class Player {
 	public void buy() {
 		//TODO
 	}
-	
-	public void play(int x,int y,GameBoard board) {
-		//TODO
-	}
 
 }
