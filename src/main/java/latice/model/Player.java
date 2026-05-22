@@ -5,11 +5,13 @@ public class Player {
 	private TilesRack tilesRack;
 	private int points;
 	private int idPlayer;
+	private int nbAction;
 	
 	public Player(TilesRack tilesRack, int points, int idPlayer) {
 		this.tilesRack = tilesRack;
 		this.points = points;
 		this.idPlayer = idPlayer;
+		this.nbAction = 1;
 	}
 
 	public int getPoints() {
@@ -29,15 +31,24 @@ public class Player {
 	}
 	
 	public void exchange() {
-		//TODO
+		this.tilesRack.fillRack();
+		this.nbAction --;
 	}
 
 	public void pass() {
-		//TODO
+		this.nbAction = 0;
 	}
 	
-	public void buy() {
-		//TODO
+	public boolean buy() {
+		int cost = 2;
+		if (this.points < cost) {
+			System.out.println("Vous n'avez pas asser de points !");
+			return false;
+		} else {
+			this.nbAction ++;
+			this.points = this.points - 2;
+			return true;
+		}
 	}
 	
 
