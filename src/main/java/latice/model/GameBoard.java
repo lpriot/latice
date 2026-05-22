@@ -97,21 +97,31 @@ public class GameBoard {
                 Position p = matrice[i * widthSize + j];
                 String symbol;
 
-                switch (p.getType()) {
-                    case SUN:
-                        symbol = YELLOW + " S " + RESET;
-                        break;
-                    case MOON:
-                        symbol = PURPLE + " M " + RESET;
-                        break;
-                    default:
-                        symbol = BLUE + " ~ " + RESET;
+                if (p.haveTile()) {
+                	System.out.println(p.getTile().toString());
                 }
-
-                System.out.print(symbol);
+                else {
+                	switch (p.getType()) {
+                		case SUN:
+                			symbol = YELLOW + " S " + RESET;
+                			break;
+                		case MOON:
+                			symbol = PURPLE + " M " + RESET;
+                			break;
+                		default:
+                			symbol = BLUE + " ~ " + RESET;
+                	}
+                    System.out.print(symbol);
+                }
             }
             System.out.println();
         }
+    }
+    
+    public void setPositionnedTile(int x,int y,Tiles tile) {
+    	Position p = matrice [y * widthSize + y];
+    	
+    	p.setTile(tile);
     }
 
 }
