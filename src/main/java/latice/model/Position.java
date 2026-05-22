@@ -24,8 +24,21 @@ public class Position {
     public Type getType() {
         return this.type;
     }
+    
+    public boolean haveTile() {
+    	if (this.tile == null) {
+    		return false;
+    	}
+    	else {
+    		return true;
+    	}
+    }
 
     public Tiles getTile() {
         return this.tile;
+    }
+    
+    public void setTile(Tiles tile) {
+    	this.tile = tile;
     }
 }
