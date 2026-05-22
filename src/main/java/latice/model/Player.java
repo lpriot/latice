@@ -36,6 +36,7 @@ public class Player {
 			return false;
 		} else {
 			this.tilesRack.fillRack();
+			// -- => NbAction - 1
 			this.nbAction --;
 			return true;
 		}
@@ -51,6 +52,7 @@ public class Player {
 			System.out.println("Vous n'avez pas asser de points !");
 			return false;
 		} else {
+			// ++ nbAction => +1
 			this.nbAction ++;
 			this.points = this.points - 2;
 			return true;
@@ -72,4 +74,4 @@ public class Player {
 		}
 	}
 
-}
+
