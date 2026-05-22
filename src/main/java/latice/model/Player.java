@@ -30,9 +30,15 @@ public class Player {
 		return idPlayer;
 	}
 	
-	public void exchange() {
-		this.tilesRack.fillRack();
-		this.nbAction --;
+	public boolean exchange() {
+		if (this.nbAction < 1) {
+			System.out.println("Vous n'avez plus d'action !");
+			return false;
+		} else {
+			this.tilesRack.fillRack();
+			this.nbAction --;
+			return true;
+		}
 	}
 
 	public void pass() {
@@ -52,8 +58,18 @@ public class Player {
 	}
 	
 
-	public void play(int x,int y,GameBoard board) {
-		//TODO
+	public boolean play(int x,int y,GameBoard board, int tileIndex) {
+		if (this.nbAction < 1) {
+			System.out.println("Vous n'avez plus d'action !");
+			return false;
+		} else {
+			 Tiles tile = this.tilesRack.getTiles().get(tileIndex);
+			 board.setPositionnedTile(x, y, tile);
+		    this.tilesRack.rmTile(tileIndex);
+        }
+			this.nbAction --;
+			return true;
+		}
 	}
 
 }

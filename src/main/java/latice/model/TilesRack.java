@@ -59,6 +59,11 @@ public class TilesRack {
 		}
 		deck.setTiles(tilesExchange);
 	}
+
+	public void rmTile(int tileIndex) {
+		this.tiles.remove(tileIndex);
+		this.tilesNumber --;
+	}
 	
 
 }
