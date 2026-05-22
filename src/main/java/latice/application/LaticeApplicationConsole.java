@@ -82,11 +82,10 @@ public class LaticeApplicationConsole {
 	
 	public static void playerCycle(Player player, GameBoard board) {
 		int choice = 0;
-		try {
-			clearConsole();
-		} catch (Exception e) {
-			e.printStackTrace();
-		}
+		clearConsole();
+		System.out.println("-------------------------------------------");
+		System.out.println("------------- PLAYER "+ player.getIdPlayer() +"---------------------");
+		System.out.println("-------------------------------------------");
 		board.printBoard();
 		System.out.println(player.getTilesRack().toString());
 		menuDisplay();
@@ -134,26 +133,25 @@ public class LaticeApplicationConsole {
 				System.out.println("choix ligne : ");
 				y = userInput();
 				player.play(x,y,board);
+				break;
 			case 2 :
 				player.buy();
+				break;
 			case 3 :
 				player.exchange();
+				break;
 			case 4 :
 				player.pass();
+				break;
 			default : 
 				System.out.println("choix invalide");
 		}
 	}
 	
-	public static void clearConsole() throws Exception {
-        // Pour Windows
-        if (System.getProperty("os.name").contains("Windows")) {
-            new ProcessBuilder("cmd", "/c", "cls").inheritIO().start().waitFor();
-        }
-        // Pour Linux/Mac
-        else {
-            new ProcessBuilder("bash", "-c", "clear").inheritIO().start().waitFor();
-        }
-    }
+	public static void clearConsole() {
+	    for (int i = 0 ; i<50; i++) {
+	    	System.out.println();
+	    }
+	}
 
 }
