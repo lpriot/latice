@@ -126,13 +126,16 @@ public class LaticeApplicationConsole {
 	public static void playerAction(int playerChoice, Player player,GameBoard board) {
 		int x = 0;
 		int y = 0;
+		int tileIndex = 0;
 		switch (playerChoice) {
 			case 1 :
-				System.out.println("choix colonne : ");
+				System.out.println("choose tile : ");
+				tileIndex = userInput();
+				System.out.println("choose column : ");
 				x = userInput();
-				System.out.println("choix ligne : ");
+				System.out.println("choose raw : ");
 				y = userInput();
-				player.play(x,y,board);
+				player.play(x,y,board,tileIndex);
 				break;
 			case 2 :
 				player.buy();
