@@ -17,17 +17,12 @@ public class GameBoard {
     private static final String PURPLE = "\u001B[35m";
     private static final String RESET  = "\u001B[0m";
 
-    public GameBoard(int heightSize, int widthSize, Position[] matrice) {
-        this.heightSize = heightSize;
-        this.widthSize = widthSize;
-        this.matrice = matrice;
-    }
-
     public GameBoard(int heightSize, int widthSize) {
         this.heightSize = heightSize;
         this.widthSize = widthSize;
         this.matrice = generateBoard();
     }
+    
 
     public int getHeight() {
         return heightSize;
@@ -36,16 +31,9 @@ public class GameBoard {
     public int getWidth() {
         return widthSize;
     }
-
-    public boolean getSun(int x, int y) {
-        for (Position position : matrice) {
-            if (position.getX() == x &&
-                position.getY() == y &&
-                position.getType() == Type.SUN) {
-                return true;
-            }
-        }
-        return false;
+    
+    public Position getPosition(int x, int y) {
+        return matrice[y * widthSize + x];
     }
 
     private boolean isForbidden(int i) {
@@ -123,5 +111,11 @@ public class GameBoard {
     	
     	p.setTile(tile);
     }
-
-}
+    public boolean isBoardEmpty() {
+    	for (Position p : matrice) {
+    		if (p.haveTile())
+    			return false;
+    	}
+    	return true;
+    }
+		public boolean
