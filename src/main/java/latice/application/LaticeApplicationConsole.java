@@ -75,9 +75,6 @@ public class LaticeApplicationConsole {
 				playerCycle(playerTwo,gameBoard);
 			}
 		}
-
-		menuDisplay();
-		System.out.println(userInput());
 	}
 	
 	public static void playerCycle(Player player, GameBoard board) {
@@ -86,10 +83,11 @@ public class LaticeApplicationConsole {
 		System.out.println("-------------------------------------------");
 		System.out.println("------------- PLAYER "+ player.getIdPlayer() +"---------------------");
 		System.out.println("-------------------------------------------");
+		System.out.println("points : "+ player.getPoints());
 		board.printBoard();
 		System.out.println(player.getTilesRack().toString());
 		menuDisplay();
-		choice = userInput();
+		choice = userInput(1,4);
 		playerAction(choice,player,board);
 	}
 	
@@ -102,21 +100,26 @@ public class LaticeApplicationConsole {
 		System.out.println(" 2 - BUY AN ACTION ");
 		System.out.println(" 3 - EXCHANGE YOUR RACK ");
 		System.out.println(" 4 - PASS YOUR TURN ");
+		System.out.println("choix : ");
 	}
 	
-	public static int userInput() {
+	public static int userInput(int begining, int end) {
 		int input = 0;
 		boolean validInput = false;
 		while (!validInput) {
 	        Scanner scanner = new Scanner(System.in);
-	        System.out.print("Entrez un nombre : ");
 	        if (!scanner.hasNextInt()) {
 	        	System.out.println("veuillez saisir un nombre");
 	        	input = 0;
 	        }
 	        else {
 	        	input = scanner.nextInt();
-	        	validInput = true;
+	        	if ((input >= begining)&&(input <= end)) {
+		        	validInput = true;	        		
+	        	}
+	        	else {
+	        		System.out.println("veuillez saisir un nombre dans les limites données");
+	        	}
 	        }
 	        
 		}
@@ -130,11 +133,11 @@ public class LaticeApplicationConsole {
 		switch (playerChoice) {
 			case 1 :
 				System.out.println("choose tile : ");
-				tileIndex = userInput();
+				tileIndex = userInput(1,5);
 				System.out.println("choose column : ");
-				x = userInput();
+				x = userInput(0,8);
 				System.out.println("choose raw : ");
-				y = userInput();
+				y = userInput(0,8);
 				player.play(x,y,board,tileIndex);
 				break;
 			case 2 :
