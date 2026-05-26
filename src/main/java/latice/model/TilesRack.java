@@ -24,8 +24,17 @@ public class TilesRack {
 
 	@Override
 	public String toString() {
-		return "TilesRack [tilesNumber=" + tilesNumber + ", \ntiles=" + tiles.toString() + ", \nnumber of tiles remaining in the deck=" + deck.getTilesNumber() + "]";
+	    String result = "TilesRack [tilesNumber=" + tilesNumber + ",\n";
+
+	    for (int i = 0; i < tiles.size(); i++) {
+	        result += "  " + (i + 1) + " : " + tiles.get(i) + "\n";
+	    }
+
+	    result += "number of tiles remaining in the deck=" + deck.getTilesNumber() + "]";
+
+	    return result;
 	}
+
 	
 	public boolean isEmpty() {
 		return this.tiles.isEmpty();
