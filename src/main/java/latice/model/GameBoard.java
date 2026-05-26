@@ -118,4 +118,41 @@ public class GameBoard {
     	}
     	return true;
     }
-		public boolean
+		public boolean canPlaceTile(int x, int y, Tiles tiles) {
+			Position p = getPosition(x, y);
+			
+			if (p.haveTile()) {
+				System.out.println("Case already occupied!");
+				return false;
+			}
+			
+			boolean match = false;
+			
+			//up 
+			if (y > 0) {
+				Position up = getPosition(x,y -1);
+				if (up.haveTile() && (up.getTile().getColors() == tiles.getColors() || up.getTile().getShapes() == tiles.getShapes()))
+					match = true; 
+			}
+			//down
+			if (y < heightSize -1 ) {
+				Position down = getPosition(x,y +1);
+				if (down.haveTile() && (down.getTile().getColors() == tiles.getColors() || down.getTile().getShapes() == tiles.getShapes()))
+					match = true; 
+			}
+			//left
+			if (y > 0 ) {
+				Position left = getPosition(x -1,y);
+				if (left.haveTile() && (left.getTile().getColors() == tiles.getColors() || left.getTile().getShapes() == tiles.getShapes()))
+					match = true; 
+			}
+			//right
+			if (y < widthSize -1 ) {
+				Position right = getPosition(x +1 ,y);
+				if (right.haveTile() && (right.getTile().getColors() == tiles.getColors() || right.getTile().getShapes() == tiles.getShapes()))
+					match = true; 
+			}
+			
+			return match;
+		}
+}

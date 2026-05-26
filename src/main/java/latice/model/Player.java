@@ -32,7 +32,7 @@ public class Player {
 	
 	public boolean exchange() {
 		if (this.nbAction < 1) {
-			System.out.println("Vous n'avez plus d'action !");
+			System.out.println("You have no shares left!");
 			return false;
 		} else {
 			this.tilesRack.fillRack();
@@ -49,7 +49,7 @@ public class Player {
 	public boolean buy() {
 		int cost = 2;
 		if (this.points < cost) {
-			System.out.println("Vous n'avez pas asser de points !");
+			System.out.println("You don't have enough points!");
 			return false;
 		} else {
 			// ++ nbAction => +1
@@ -62,7 +62,7 @@ public class Player {
 
 	public boolean play(int x,int y,GameBoard board, int tileIndex) {
 		if (this.nbAction < 1) {
-			System.out.println("Vous n'avez plus d'action !");
+			System.out.println("You have no shares left!");
 			return false;
 		} else {
 			 Tiles tile = this.tilesRack.getTiles().get(tileIndex);
