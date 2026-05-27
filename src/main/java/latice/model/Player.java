@@ -64,7 +64,33 @@ public class Player {
 		if (this.nbAction < 1) {
 			System.out.println("You have no shares left!");
 			return false;
-		} else {
+		} 
+		
+		if (tileIndex < 0 || tileIndex >= this.tilesRack.getTiles().size()) {
+			System.out.println("Invalid tile Index !");
+			return false;
+		}
+		
+		Tiles tile = this.tilesRack.getTiles().get(tileIndex);
+		
+		if (!board.isValidPlacement(x, y, tile)) {
+			System.out.println("Invalid placement!");
+			return false;
+		}
+		
+		board.setPositionnedTile(x, y, tile);
+		
+		this.tilesRack.rmTile(tileIndex);
+		
+		this.tilesRack.pick();
+		
+		this.nbAction--;
+		
+		return true;
+		}
+	}
+	
+		/*else {
 			 Tiles tile = this.tilesRack.getTiles().get(tileIndex);
 			 board.setPositionnedTile(x, y, tile);
 		    this.tilesRack.rmTile(tileIndex);
@@ -72,6 +98,6 @@ public class Player {
 			this.nbAction --;
 			return true;
 		}
-	}
+	}*/
 
 

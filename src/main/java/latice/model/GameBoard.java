@@ -155,4 +155,16 @@ public class GameBoard {
 			
 			return match;
 		}
+		
+		public boolean isValidPlacement(int x, int y, Tiles tile) {
+			Position pos = getPosition(x, y);
+			
+			if (pos.haveTile())
+				return false;
+			if (isBoardEmpty()) {
+				return pos.getType() == Type.MOON;
+			}
+			
+			return canPlaceTile(x,y, tile);
+		}
 }
