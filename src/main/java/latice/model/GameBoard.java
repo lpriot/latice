@@ -24,13 +24,13 @@ public class GameBoard {
     }
     
 
-    public int getHeight() {
+   /* public int getHeight() {
         return heightSize;
     }
 
     public int getWidth() {
         return widthSize;
-    }
+    }*/
     
     public Position getPosition(int x, int y) {
         return matrice[y * widthSize + x];
@@ -107,7 +107,7 @@ public class GameBoard {
     }
     
     public void setPositionnedTile(int x,int y,Tiles tile) {
-    	Position p = matrice [y * widthSize + y];
+    	Position p = matrice [y * widthSize + x];
     	
     	p.setTile(tile);
     }

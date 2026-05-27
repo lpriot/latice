@@ -109,9 +109,9 @@ public class LaticeApplicationConsole {
 		boolean validInput = false;
 		while (!validInput) {
 	        Scanner scanner = new Scanner(System.in);
-	        System.out.print("Entrez un nombre : ");
+	        System.out.print("Enter a number : ");
 	        if (!scanner.hasNextInt()) {
-	        	System.out.println("veuillez saisir un nombre");
+	        	System.out.println("Please enter a number");
 	        	input = 0;
 	        }
 	        else {
@@ -147,14 +147,13 @@ public class LaticeApplicationConsole {
 				player.pass();
 				break;
 			default : 
-				System.out.println("choix invalide");
+				System.out.println("invalid selection");
 		}
 	}
 	
 	public static void clearConsole() {
-	    for (int i = 0 ; i<50; i++) {
+	    for (int i = 0 ; i<50; i++) 
 	    	System.out.println();
-	    }
 	}
 
 }
