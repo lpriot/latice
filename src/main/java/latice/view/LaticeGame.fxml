@@ -63,11 +63,11 @@
                   <Label fx:id="lblAction" text="Actions : " GridPane.halignment="CENTER" GridPane.rowIndex="2" />
                   <Label fx:id="lblPoints" text="Points : " GridPane.halignment="CENTER" GridPane.rowIndex="3" />
                   <Label fx:id="lblDeck" text="Deck : " GridPane.halignment="CENTER" GridPane.rowIndex="4" />
-                  <Label fx:id="lblRoundValue" alignment="CENTER" text="Label" GridPane.columnIndex="1" GridPane.halignment="CENTER" />
-                  <Label fx:id="lblPlayerValue" text="Label" GridPane.columnIndex="1" GridPane.halignment="CENTER" GridPane.rowIndex="1" />
-                  <Label fx:id="lblActionValue" text="Label" GridPane.columnIndex="1" GridPane.halignment="CENTER" GridPane.rowIndex="2" />
-                  <Label fx:id="lblPointsValue" text="Label" GridPane.columnIndex="1" GridPane.halignment="CENTER" GridPane.rowIndex="3" />
-                  <Label fx:id="lblDeckValue" text="Label" GridPane.columnIndex="1" GridPane.halignment="CENTER" GridPane.rowIndex="4" />
+                  <Label fx:id="lblRoundValue" alignment="CENTER" text="numR" GridPane.columnIndex="1" GridPane.halignment="CENTER" />
+                  <Label fx:id="lblPlayerValue" text="pj1/2" GridPane.columnIndex="1" GridPane.halignment="CENTER" GridPane.rowIndex="1" />
+                  <Label fx:id="lblActionValue" text="nbA" GridPane.columnIndex="1" GridPane.halignment="CENTER" GridPane.rowIndex="2" />
+                  <Label fx:id="lblPointsValue" text="nbP" GridPane.columnIndex="1" GridPane.halignment="CENTER" GridPane.rowIndex="3" />
+                  <Label fx:id="lblDeckValue" text="nbTiles" GridPane.columnIndex="1" GridPane.halignment="CENTER" GridPane.rowIndex="4" />
                </children>
                <VBox.margin>
                   <Insets bottom="5.0" left="5.0" right="5.0" top="5.0" />
@@ -431,7 +431,7 @@
    <top>
       <HBox alignment="CENTER" prefHeight="75.0" prefWidth="700.0" spacing="100.0" BorderPane.alignment="CENTER">
          <children>
-            <Label fx:id="lblPlayer1" text="Label">
+            <Label fx:id="lblPlayer1" text="pj1">
                <font>
                   <Font size="20.0" />
                </font>
@@ -441,7 +441,7 @@
                   <Font name="System Bold" size="25.0" />
                </font>
             </Label>
-            <Label fx:id="lblPlayer2" text="Label">
+            <Label fx:id="lblPlayer2" text="pj2">
                <font>
                   <Font size="20.0" />
                </font>
