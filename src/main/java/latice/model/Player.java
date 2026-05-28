@@ -32,7 +32,7 @@ public class Player {
 	
 	public boolean exchange() {
 		if (this.nbAction < 1) {
-			System.out.println("You have no shares left!");
+			System.out.println("You have no shares actions !");
 			return false;
 		} else {
 			this.tilesRack.fillRack();
@@ -62,7 +62,7 @@ public class Player {
 
 	public boolean play(int x,int y,GameBoard board, int tileIndex) {
 		if (this.nbAction < 1) {
-			System.out.println("You have no shares left!");
+			System.out.println("You have no shares actions !");
 			return false;
 		} 
 		
