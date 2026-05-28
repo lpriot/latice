@@ -18,6 +18,7 @@ public class Deck {
 
 	public void setTiles(ArrayList<Tiles> tiles) {
 		this.tiles = tiles;
+		this.tilesNumber = tiles.size();
 	}
 
 	public int getTilesNumber() {
@@ -26,7 +27,7 @@ public class Deck {
 
 	public void rmFirstTile() {
 		this.tiles.remove(0);
-		this.tilesNumber --;
+		this.tilesNumber = this.tilesNumber - 1;
 	}
 	
 
