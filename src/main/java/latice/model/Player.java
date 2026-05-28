@@ -78,14 +78,19 @@ public class Player {
 			return false;
 		}
 		
-		board.setPositionnedTile(x, y, tile);
-		
-		this.tilesRack.rmTile(tileIndex);
-		
-		this.tilesRack.pick();
-		
-		this.nbAction--;
-		
+	    board.setPositionnedTile(x, y, tile);
+	    this.tilesRack.rmTile(tileIndex);
+	    this.tilesRack.pick();
+
+	    this.nbAction++; 
+	    
+	    if (board.getPosition(x, y).getType() == Type.SUN) {
+	        this.nbAction += 2;
+	        System.out.println("SUN BONUS! +2 actions");
+	    }
+
+	    System.out.println("You gained actions! Current actions = " + this.nbAction);
+	    
 		return true;
 		}
 	}

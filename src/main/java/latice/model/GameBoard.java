@@ -141,13 +141,13 @@ public class GameBoard {
 					match = true; 
 			}
 			//left
-			if (y > 0 ) {
+			if (x > 0 ) {
 				Position left = getPosition(x -1,y);
 				if (left.haveTile() && (left.getTile().getColors() == tiles.getColors() || left.getTile().getShapes() == tiles.getShapes()))
 					match = true; 
 			}
 			//right
-			if (y < widthSize -1 ) {
+			if (x < widthSize -1 ) {
 				Position right = getPosition(x +1 ,y);
 				if (right.haveTile() && (right.getTile().getColors() == tiles.getColors() || right.getTile().getShapes() == tiles.getShapes()))
 					match = true; 
