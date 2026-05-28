@@ -89,15 +89,3 @@ public class Player {
 		return true;
 		}
 	}
-	
-		/*else {
-			 Tiles tile = this.tilesRack.getTiles().get(tileIndex);
-			 board.setPositionnedTile(x, y, tile);
-		    this.tilesRack.rmTile(tileIndex);
-        }
-			this.nbAction --;
-			return true;
-		}
-	}*/
-
-

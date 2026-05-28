@@ -130,12 +130,17 @@ public class LaticeApplicationConsole {
 		switch (playerChoice) {
 			case 1 :
 				System.out.println("choose tile : ");
-				tileIndex = userInput();
+				tileIndex = userInput() -1;
 				System.out.println("choose column : ");
 				x = userInput();
 				System.out.println("choose raw : ");
 				y = userInput();
-				player.play(x,y,board,tileIndex);
+	            boolean success = player.play(x, y, board, tileIndex);
+
+	            if (!success) {
+	                System.out.println(" Invalid move, try again");
+	                playerCycle(player, board); 
+	            }
 				break;
 			case 2 :
 				player.buy();

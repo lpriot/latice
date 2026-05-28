@@ -86,7 +86,7 @@ public class GameBoard {
                 String symbol;
 
                 if (p.haveTile()) {
-                	System.out.println(p.getTile().toString());
+                	System.out.print(p.getTile().toString());
                 }
                 else {
                 	switch (p.getType()) {
