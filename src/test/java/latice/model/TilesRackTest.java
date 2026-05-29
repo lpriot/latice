@@ -54,10 +54,16 @@ public class TilesRackTest {
 		ArrayList<Tiles> tiles = factory.createOrderedTiles();
 		Deck deck = new Deck(tiles);
 		TilesRack rack = new TilesRack(deck);
-		ArrayList<Tiles> pick = null;
+		ArrayList<Tiles> pick = new ArrayList<Tiles>();
 		
+		
+		pick.add(deck.getTiles().get(0));
+		pick.add(deck.getTiles().get(1));
+		pick.add(deck.getTiles().get(2));
+		pick.add(deck.getTiles().get(3));
+		pick.add(deck.getTiles().get(4));
 		rack.pick();
-		pick.addAll(5, tiles);
+		
 		
 		assertEquals(rack.getTiles(),pick);
 	}
