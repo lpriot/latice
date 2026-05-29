@@ -49,7 +49,7 @@ public class Player {
 	public boolean buy() {
 		int cost = 2;
 		if (this.points < cost) {
-			System.out.println("You don't have enough points!");
+			System.out.println("You don't have enough points !");
 			return false;
 		} else {
 			// ++ nbAction => +1
@@ -74,7 +74,7 @@ public class Player {
 		Tiles tile = this.tilesRack.getTiles().get(tileIndex);
 		
 		if (!board.isValidPlacement(x, y, tile)) {
-			System.out.println("Invalid placement!");
+			System.out.println("Invalid placement !");
 			return false;
 		}
 		
@@ -86,10 +86,10 @@ public class Player {
 	    
 	    if (board.getPosition(x, y).getType() == Type.SUN) {
 	        this.nbAction += 2;
-	        System.out.println("SUN BONUS! +2 actions");
+	        System.out.println("SUN BONUS ! +2 actions");
 	    }
 
-	    System.out.println("You gained actions! Current actions = " + this.nbAction);
+	    System.out.println("You gained actions ! Current actions = " + this.nbAction);
 	    
 		return true;
 		}
