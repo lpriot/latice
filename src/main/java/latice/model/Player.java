@@ -36,14 +36,17 @@ public class Player {
 			return false;
 		} else {
 			this.tilesRack.fillRack();
-			// -- => NbAction - 1
-			this.nbAction --;
+            System.out.println("Rack exchanged.");
 			return true;
 		}
 	}
 
 	public void pass() {
-		this.nbAction = 0;
+        if (this.nbAction < 1) {
+            System.out.println("You dont have any actions !");
+            return;
+        }
+        System.out.println("Player " + idPlayer + " passes.");
 	}
 	
 	public boolean buy() {
@@ -52,9 +55,9 @@ public class Player {
 			System.out.println("You don't have enough points !");
 			return false;
 		} else {
-			// ++ nbAction => +1
-			this.nbAction ++;
-			this.points = this.points - 2;
+            this.points -= cost;
+            this.nbAction++;
+            System.out.println("You bought 1 action. Actions = " + this.nbAction);
 			return true;
 		}
 	}
@@ -80,9 +83,7 @@ public class Player {
 		
 	    board.setPositionnedTile(x, y, tile);
 	    this.tilesRack.rmTile(tileIndex);
-	    this.tilesRack.pick();
-
-	    this.nbAction++; 
+	    this.tilesRack.pick(); 
 	    
 	    if (board.getPosition(x, y).getType() == Type.SUN) {
 	        this.nbAction += 2;
