@@ -9,12 +9,13 @@ import latice.model.Player;
 import latice.model.Tiles;
 import latice.model.TilesFactory;
 import latice.model.TilesRack;
-
 public class LaticeApplicationConsole {
+	
+    public static String globalMessage = null;
 
 	public static void main(String[] args) {
 		System.out.println("-------------------------------------------------------");
-		System.out.println("-- Bienvenue dans notre magnifique jeu de latice ! --");
+		System.out.println("-- Welcome to our wonderful Lattice game! --");
 		System.out.println("-------------------------------------------------------");
 		
 		GameBoard gameBoard = new GameBoard(9,9);
@@ -75,89 +76,137 @@ public class LaticeApplicationConsole {
 				playerCycle(playerTwo,gameBoard);
 			}
 		}
+
+		menuDisplay(null);
+		System.out.println(userInput());
+	}
+	
+	public static class ActionResult {
+	    public String errorMessage;
+	    public String infoMessage;
+
+	    public ActionResult(String errorMessage, String infoMessage) {
+	        this.errorMessage = errorMessage;
+	        this.infoMessage = infoMessage;
+	    }
 	}
 	
 	public static void playerCycle(Player player, GameBoard board) {
-		int choice = 0;
-		clearConsole();
+	       boolean mustReplay;
+
+	        do {
+	            mustReplay = false;
+	            clearConsole();
+
+	            if (globalMessage != null) {
+	                System.out.println(globalMessage);
+	                System.out.println();
+	                globalMessage = null;
+	            }
+
+
 		System.out.println("-------------------------------------------");
 		System.out.println("------------- PLAYER "+ player.getIdPlayer() +"---------------------");
 		System.out.println("-------------------------------------------");
-		System.out.println("points : "+ player.getPoints());
 		board.printBoard();
 		System.out.println(player.getTilesRack().toString());
-		menuDisplay();
-		choice = userInput(1,4);
-		playerAction(choice,player,board);
-	}
-	
-	public static void menuDisplay() {
+		menuDisplay(player);
+
+        int choice = userInput();
+
+        ActionResult result = playerAction(choice, player, board);
+
+        if (result.errorMessage != null) {
+            globalMessage = result.errorMessage;
+            mustReplay = true;
+        } else {
+            globalMessage = result.infoMessage;
+        }
+
+    } while (mustReplay);
+}
+
+
+	public static void menuDisplay(Player player) {
 		System.out.println("");
 		System.out.println("-------------------------------------------");
 		System.out.println("------------- MENU ------------------------");
 		System.out.println("-------------------------------------------");
 		System.out.println(" 1 - PLAY A TILE ");
-		System.out.println(" 2 - BUY AN ACTION ");
-		System.out.println(" 3 - EXCHANGE YOUR RACK ");
-		System.out.println(" 4 - PASS YOUR TURN ");
-		System.out.println("choix : ");
-	}
+        
+		if (player != null && player.getPoints() <= 2)
+            System.out.println(" 2 - BUY AN ACTION (Not enough points)");
+        else
+            System.out.println(" 2 - BUY AN ACTION ");
+
+        System.out.println(" 3 - EXCHANGE YOUR RACK ");
+        System.out.println(" 4 - PASS YOUR TURN ");
+    }
+
 	
-	public static int userInput(int begining, int end) {
+	public static int userInput() {
 		int input = 0;
 		boolean validInput = false;
 		while (!validInput) {
 	        Scanner scanner = new Scanner(System.in);
+	        System.out.print("Enter a number : ");
 	        if (!scanner.hasNextInt()) {
-	        	System.out.println("veuillez saisir un nombre");
+	        	System.out.println("Please enter a number");
 	        	input = 0;
 	        }
 	        else {
 	        	input = scanner.nextInt();
-	        	if ((input >= begining)&&(input <= end)) {
-		        	validInput = true;	        		
-	        	}
-	        	else {
-	        		System.out.println("veuillez saisir un nombre dans les limites données");
-	        	}
+	        	validInput = true;
 	        }
 	        
 		}
 		return input;
 	}
 	
-	public static void playerAction(int playerChoice, Player player,GameBoard board) {
-		int x = 0;
-		int y = 0;
-		int tileIndex = 0;
-		switch (playerChoice) {
-			case 1 :
-				System.out.println("choose tile : ");
-				tileIndex = userInput(1,5);
-				System.out.println("choose column : ");
-				x = userInput(0,8);
-				System.out.println("choose raw : ");
-				y = userInput(0,8);
-				player.play(x,y,board,tileIndex);
-				break;
-			case 2 :
-				player.buy();
-				break;
-			case 3 :
-				player.exchange();
-				break;
-			case 4 :
-				player.pass();
-				break;
-			default : 
-				System.out.println("choix invalide");
-		}
-	}
-	
-	public static void clearConsole() {
-	    for (int i = 0 ; i<50; i++) {
-	    	System.out.println();
+
+	public static ActionResult playerAction(int playerChoice, Player player, GameBoard board) {
+	    int x = 0;
+	    int y = 0;
+	    int tileIndex = 0;
+
+	    switch (playerChoice) {
+	        case 1:
+	            System.out.println("choose tile : ");
+	            tileIndex = userInput() - 1;
+	            System.out.println("choose column : ");
+	            x = userInput();
+	            System.out.println("choose raw : ");
+	            y = userInput();
+	            boolean success = player.play(x, y, board, tileIndex);
+
+	            if (!success)
+	                return new ActionResult("Invalid move, try again", null);
+
+	            return new ActionResult(null, null);
+
+	        case 2:
+	            if (player.getPoints() < 2)
+	                return new ActionResult("Not enough points to buy an action", null);
+
+	            player.buy();
+	            return new ActionResult(null, "Player " + player.getIdPlayer() + " bought an action.");
+
+	        case 3:
+	            player.exchange();
+	            return new ActionResult(null, "Player " + player.getIdPlayer() + " exchanged rack.");
+
+	        case 4:
+	            player.pass();
+	            return new ActionResult(null, "Player " + player.getIdPlayer() + " passed their turn.");
+
+	        default:
+	            return new ActionResult("Invalid selection", null);
 	    }
 	}
 
+	
+	public static void clearConsole() {
+	    for (int i = 0 ; i<50; i++) 
+	    	System.out.println();
+	}
 }

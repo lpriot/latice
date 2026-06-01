@@ -18,16 +18,26 @@ public class Deck {
 
 	public void setTiles(ArrayList<Tiles> tiles) {
 		this.tiles = tiles;
-		this.tilesNumber = tiles.size();
+        this.tilesNumber = tiles.size();
 	}
 
 	public int getTilesNumber() {
 		return tilesNumber;
 	}
+	
+    public Tiles draw() {
+        if (tiles.isEmpty()) return null;
+        Tiles t = tiles.remove(0);
+        tilesNumber = tiles.size();
+        return t;
+    }
 
 	public void rmFirstTile() {
-		this.tiles.remove(0);
-		this.tilesNumber = this.tilesNumber - 1;
+        if (!tiles.isEmpty()) {
+            tiles.remove(0);
+            tilesNumber = tiles.size();
+        }
+
 	}
 	
 

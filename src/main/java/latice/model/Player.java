@@ -32,29 +32,31 @@ public class Player {
 	
 	public boolean exchange() {
 		if (this.nbAction < 1) {
-			System.out.println("Vous n'avez plus d'action !");
+			System.out.println("You dont have any actions !");
 			return false;
 		} else {
 			this.tilesRack.fillRack();
-			// -- => NbAction - 1
-			this.nbAction --;
+            System.out.println("Rack exchanged.");
 			return true;
 		}
 	}
 
 	public void pass() {
-		this.nbAction = 0;
+        if (this.nbAction < 1) {
+            System.out.println("You dont have any actions !");
+            return;
+        }
+        System.out.println("Player " + idPlayer + " passes.");
 	}
 	
 	public boolean buy() {
 		int cost = 2;
 		if (this.points < cost) {
-			System.out.println("Vous n'avez pas asser de points !");
+			System.out.println("You don't have enough points !");
 			return false;
 		} else {
-			// ++ nbAction => +1
-			this.nbAction ++;
-			this.points = this.points - 2;
+            this.points -= cost;
+            this.nbAction++;
 			return true;
 		}
 	}
@@ -62,16 +64,31 @@ public class Player {
 
 	public boolean play(int x,int y,GameBoard board, int tileIndex) {
 		if (this.nbAction < 1) {
-			System.out.println("Vous n'avez plus d'action !");
+			System.out.println("You dont have any actions !");
 			return false;
-		} else {
-			 Tiles tile = this.tilesRack.getTiles().get(tileIndex);
-			 board.setPositionnedTile(x, y, tile);
-		    this.tilesRack.rmTile(tileIndex);
-        }
-			this.nbAction --;
-			return true;
+		} 
+		
+		if (tileIndex < 0 || tileIndex >= this.tilesRack.getTiles().size()) {
+			System.out.println("Invalid tile Index !");
+			return false;
+		}
+		
+		Tiles tile = this.tilesRack.getTiles().get(tileIndex);
+		
+		if (!board.isValidPlacement(x, y, tile)) {
+			System.out.println("Invalid placement !");
+			return false;
+		}
+		
+	    board.setPositionnedTile(x, y, tile);
+	    this.tilesRack.rmTile(tileIndex);
+	    this.tilesRack.pick(); 
+	    
+	    if (board.getPosition(x, y).getType() == Type.SUN) {
+	        this.nbAction += 2;
+	        System.out.println("SUN BONUS ! +2 actions");
+	    }
+	    
+		return true;
 		}
 	}
-
-

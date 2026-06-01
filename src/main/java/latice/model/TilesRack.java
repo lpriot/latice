@@ -4,13 +4,13 @@ import java.util.ArrayList;
 
 public class TilesRack {
 	
-	private int tilesNumber;
+	//private int tilesNumber;
 	private ArrayList<Tiles> tiles;
 	private Deck deck;
 	
 	public TilesRack(Deck deck) {
 		this.deck = deck;
-		this.tilesNumber = 0;
+		//this.tilesNumber = 0;
 		this.tiles = new ArrayList<>();
 	}
 
@@ -18,13 +18,10 @@ public class TilesRack {
 		return this.tiles;
 	}
 
-	public void setTiles(ArrayList<Tiles>  tiles) {
-		this.tiles = tiles;
-	}
 
 	@Override
 	public String toString() {
-	    String result = "TilesRack [tilesNumber=" + tilesNumber + ",\n";
+	    String result = "TilesRack [tilesNumber=" + tiles.size() + ",\n";
 
 	    for (int i = 0; i < tiles.size(); i++) {
 	        result += "  " + (i + 1) + " : " + tiles.get(i) + "\n";
@@ -49,15 +46,14 @@ public class TilesRack {
 			if (deck.getTilesNumber() <= 0)
 				throws new EmptyDeckException;
 			else {*/
-				for (int i = 0; i < 5-this.tilesNumber; i++) {
-					Tiles tile = deck.getTiles().get(0);
-					deck.rmFirstTile();
-					addTile(tile);
-				}
-				this.tilesNumber = this.tiles.size();
+		 while (tiles.size() < 5 && deck.getTilesNumber() > 0) {
+	            Tiles t = deck.draw();
+	            if (t != null) tiles.add(t);
+	        }
+	    }
+
 			/*}
 		}*/
-	}
 	
 	public void fillRack () {
 		ArrayList<Tiles> tilesExchange = new ArrayList<>();
@@ -71,7 +67,6 @@ public class TilesRack {
 
 	public void rmTile(int tileIndex) {
 		this.tiles.remove(tileIndex);
-		this.tilesNumber --;
 	}
 	
 

@@ -17,35 +17,23 @@ public class GameBoard {
     private static final String PURPLE = "\u001B[35m";
     private static final String RESET  = "\u001B[0m";
 
-    public GameBoard(int heightSize, int widthSize, Position[] matrice) {
-        this.heightSize = heightSize;
-        this.widthSize = widthSize;
-        this.matrice = matrice;
-    }
-
     public GameBoard(int heightSize, int widthSize) {
         this.heightSize = heightSize;
         this.widthSize = widthSize;
         this.matrice = generateBoard();
     }
+    
 
-    public int getHeight() {
+   /* public int getHeight() {
         return heightSize;
     }
 
     public int getWidth() {
         return widthSize;
-    }
-
-    public boolean getSun(int x, int y) {
-        for (Position position : matrice) {
-            if (position.getX() == x &&
-                position.getY() == y &&
-                position.getType() == Type.SUN) {
-                return true;
-            }
-        }
-        return false;
+    }*/
+    
+    public Position getPosition(int x, int y) {
+        return matrice[y * widthSize + x];
     }
 
     private boolean isForbidden(int i) {
@@ -98,7 +86,7 @@ public class GameBoard {
                 String symbol;
 
                 if (p.haveTile()) {
-                	System.out.println(p.getTile().toString());
+                	System.out.print(p.getTile().toString());
                 }
                 else {
                 	switch (p.getType()) {
@@ -119,9 +107,64 @@ public class GameBoard {
     }
     
     public void setPositionnedTile(int x,int y,Tiles tile) {
-    	Position p = matrice [y * widthSize + y];
+    	Position p = matrice [y * widthSize + x];
     	
     	p.setTile(tile);
     }
-
+    public boolean isBoardEmpty() {
+    	for (Position p : matrice) {
+    		if (p.haveTile())
+    			return false;
+    	}
+    	return true;
+    }
+		public boolean canPlaceTile(int x, int y, Tiles tiles) {
+			Position p = getPosition(x, y);
+			
+			if (p.haveTile()) {
+				System.out.println("Case already occupied!");
+				return false;
+			}
+			
+			boolean match = false;
+			
+			//up 
+			if (y > 0) {
+				Position up = getPosition(x,y -1);
+				if (up.haveTile() && (up.getTile().getColors() == tiles.getColors() || up.getTile().getShapes() == tiles.getShapes()))
+					match = true; 
+			}
+			//down
+			if (y < heightSize -1 ) {
+				Position down = getPosition(x,y +1);
+				if (down.haveTile() && (down.getTile().getColors() == tiles.getColors() || down.getTile().getShapes() == tiles.getShapes()))
+					match = true; 
+			}
+			//left
+			if (x > 0 ) {
+				Position left = getPosition(x -1,y);
+				if (left.haveTile() && (left.getTile().getColors() == tiles.getColors() || left.getTile().getShapes() == tiles.getShapes()))
+					match = true; 
+			}
+			//right
+			if (x < widthSize -1 ) {
+				Position right = getPosition(x +1 ,y);
+				if (right.haveTile() && (right.getTile().getColors() == tiles.getColors() || right.getTile().getShapes() == tiles.getShapes()))
+					match = true; 
+			}
+			
+			return match;
+		}
+		
+		public boolean isValidPlacement(int x, int y, Tiles tile) {
+			Position pos = getPosition(x, y);
+			
+			if (pos.haveTile())
+				return false;
+			if (isBoardEmpty()) {
+				return pos.getType() == Type.MOON;
+			}
+			
+			return canPlaceTile(x,y, tile);
+		}
 }
