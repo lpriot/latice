@@ -9,8 +9,9 @@ import latice.model.Player;
 import latice.model.Tiles;
 import latice.model.TilesFactory;
 import latice.model.TilesRack;
-
 public class LaticeApplicationConsole {
+	
+    public static String globalMessage = null;
 
 	public static void main(String[] args) {
 		System.out.println("-------------------------------------------------------");
@@ -76,33 +77,72 @@ public class LaticeApplicationConsole {
 			}
 		}
 
-		menuDisplay();
+		menuDisplay(null);
 		System.out.println(userInput());
 	}
 	
+	public static class ActionResult {
+	    public String errorMessage;
+	    public String infoMessage;
+
+	    public ActionResult(String errorMessage, String infoMessage) {
+	        this.errorMessage = errorMessage;
+	        this.infoMessage = infoMessage;
+	    }
+	}
+	
 	public static void playerCycle(Player player, GameBoard board) {
-		int choice = 0;
-		clearConsole();
+	       boolean mustReplay;
+
+	        do {
+	            mustReplay = false;
+	            clearConsole();
+
+	            if (globalMessage != null) {
+	                System.out.println(globalMessage);
+	                System.out.println();
+	                globalMessage = null;
+	            }
+
+
 		System.out.println("-------------------------------------------");
 		System.out.println("------------- PLAYER "+ player.getIdPlayer() +"---------------------");
 		System.out.println("-------------------------------------------");
 		board.printBoard();
 		System.out.println(player.getTilesRack().toString());
-		menuDisplay();
-		choice = userInput();
-		playerAction(choice,player,board);
-	}
-	
-	public static void menuDisplay() {
+		menuDisplay(player);
+
+        int choice = userInput();
+
+        ActionResult result = playerAction(choice, player, board);
+
+        if (result.errorMessage != null) {
+            globalMessage = result.errorMessage;
+            mustReplay = true;
+        } else {
+            globalMessage = result.infoMessage;
+        }
+
+    } while (mustReplay);
+}
+
+
+	public static void menuDisplay(Player player) {
 		System.out.println("");
 		System.out.println("-------------------------------------------");
 		System.out.println("------------- MENU ------------------------");
 		System.out.println("-------------------------------------------");
 		System.out.println(" 1 - PLAY A TILE ");
-		System.out.println(" 2 - BUY AN ACTION ");
-		System.out.println(" 3 - EXCHANGE YOUR RACK ");
-		System.out.println(" 4 - PASS YOUR TURN ");
-	}
+        
+		if (player != null && player.getPoints() < 2)
+            System.out.println(" 2 - BUY AN ACTION (Not enough points)");
+        else
+            System.out.println(" 2 - BUY AN ACTION ");
+
+        System.out.println(" 3 - EXCHANGE YOUR RACK ");
+        System.out.println(" 4 - PASS YOUR TURN ");
+    }
+
 	
 	public static int userInput() {
 		int input = 0;
@@ -123,42 +163,50 @@ public class LaticeApplicationConsole {
 		return input;
 	}
 	
-	public static void playerAction(int playerChoice, Player player,GameBoard board) {
-		int x = 0;
-		int y = 0;
-		int tileIndex = 0;
-		switch (playerChoice) {
-			case 1 :
-				System.out.println("choose tile : ");
-				tileIndex = userInput() -1;
-				System.out.println("choose column : ");
-				x = userInput();
-				System.out.println("choose raw : ");
-				y = userInput();
+
+	public static ActionResult playerAction(int playerChoice, Player player, GameBoard board) {
+	    int x = 0;
+	    int y = 0;
+	    int tileIndex = 0;
+
+	    switch (playerChoice) {
+	        case 1:
+	            System.out.println("choose tile : ");
+	            tileIndex = userInput() - 1;
+	            System.out.println("choose column : ");
+	            x = userInput();
+	            System.out.println("choose raw : ");
+	            y = userInput();
 	            boolean success = player.play(x, y, board, tileIndex);
 
-	            if (!success) {
-	                System.out.println(" Invalid move, try again");
-	                playerCycle(player, board); 
-	            }
-				break;
-			case 2 :
-				player.buy();
-				break;
-			case 3 :
-				player.exchange();
-				break;
-			case 4 :
-				player.pass();
-				break;
-			default : 
-				System.out.println("invalid selection");
-		}
+	            if (!success)
+	                return new ActionResult("Invalid move, try again", null);
+
+	            return new ActionResult(null, null);
+
+	        case 2:
+	            if (player.getPoints() < 2)
+	                return new ActionResult("Not enough points to buy an action", null);
+
+	            player.buy();
+	            return new ActionResult(null, "Player " + player.getIdPlayer() + " bought an action.");
+
+	        case 3:
+	            player.exchange();
+	            return new ActionResult(null, "Player " + player.getIdPlayer() + " exchanged rack.");
+
+	        case 4:
+	            player.pass();
+	            return new ActionResult(null, "Player " + player.getIdPlayer() + " passed their turn.");
+
+	        default:
+	            return new ActionResult("Invalid selection", null);
+	    }
 	}
+
 	
 	public static void clearConsole() {
 	    for (int i = 0 ; i<50; i++) 
 	    	System.out.println();
 	}
-
 }

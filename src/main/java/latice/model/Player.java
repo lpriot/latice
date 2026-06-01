@@ -57,7 +57,6 @@ public class Player {
 		} else {
             this.points -= cost;
             this.nbAction++;
-            System.out.println("You bought 1 action. Actions = " + this.nbAction);
 			return true;
 		}
 	}
@@ -89,8 +88,6 @@ public class Player {
 	        this.nbAction += 2;
 	        System.out.println("SUN BONUS ! +2 actions");
 	    }
-
-	    System.out.println("You gained actions ! Current actions = " + this.nbAction);
 	    
 		return true;
 		}
