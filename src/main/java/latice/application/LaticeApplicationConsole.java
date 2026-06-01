@@ -15,7 +15,7 @@ public class LaticeApplicationConsole {
 
 	public static void main(String[] args) {
 		System.out.println("-------------------------------------------------------");
-		System.out.println("-- Bienvenue dans notre magnifique jeu de latice ! --");
+		System.out.println("-- Welcome to our wonderful Lattice game! --");
 		System.out.println("-------------------------------------------------------");
 		
 		GameBoard gameBoard = new GameBoard(9,9);
@@ -134,7 +134,7 @@ public class LaticeApplicationConsole {
 		System.out.println("-------------------------------------------");
 		System.out.println(" 1 - PLAY A TILE ");
         
-		if (player != null && player.getPoints() < 2)
+		if (player != null && player.getPoints() <= 2)
             System.out.println(" 2 - BUY AN ACTION (Not enough points)");
         else
             System.out.println(" 2 - BUY AN ACTION ");
