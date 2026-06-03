@@ -3,6 +3,8 @@ package latice.controller;
 import javafx.fxml.FXML;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
+import javafx.scene.input.*;
+import javafx.scene.layout.GridPane;
 import latice.model.*;
 
 import java.util.ArrayList;
@@ -10,56 +12,181 @@ import java.util.List;
 
 public class LaticeGameController {
 
-    // --- Rack du joueur 1 (bottom) ---
+    // --- Rack du joueur 1 ---
     @FXML private ImageView rackCard1;
     @FXML private ImageView rackCard2;
     @FXML private ImageView rackCard3;
     @FXML private ImageView rackCard4;
     @FXML private ImageView rackCard5;
 
+    // --- Plateau ---
+    @FXML private GridPane gameGrid;
+
+    // --- Format de données pour le drag and drop ---
+    private static final DataFormat TILE_FORMAT = new DataFormat("latice/tile-index");
+
     // --- Modèle ---
     private Player player1;
     private Player player2;
 
+    // --- État du mode play ---
+    // Passe à true après clic sur btnPlay si nbAction >= 1
+    // Repasse à false dès qu'une tuile est posée
+    private boolean playMode = false;
+
     @FXML
     public void initialize() {
-        // Création des decks et distribution
-        Deck deck1 = new Deck(new ArrayList<>());
-        Deck deck2 = new Deck(new ArrayList<>());
-        TilesFactory.createAndDistribute(deck1, deck2);
+        Deck deckPlayerOne = new Deck(new ArrayList<>());
+        Deck deckPlayerTwo = new Deck(new ArrayList<>());
+        TilesFactory tilesFactory = new TilesFactory();
+        tilesFactory.createAndDistribute(deckPlayerOne, deckPlayerTwo);
 
-        // Création des racks et remplissage
-        TilesRack rack1 = new TilesRack(deck1);
-        TilesRack rack2 = new TilesRack(deck2);
-        rack1.pick();
-        rack2.pick();
+        TilesRack rackPlayerOne = new TilesRack(deckPlayerOne);
+        TilesRack rackPlayerTwo = new TilesRack(deckPlayerTwo);
+        rackPlayerOne.pick();
+        rackPlayerTwo.pick();
 
-        // Création des joueurs
-        player1 = new Player(rack1, 0, 1);
-        player2 = new Player(rack2, 0, 2);
+        player1 = new Player(rackPlayerOne, 0, 1);
+        player2 = new Player(rackPlayerTwo, 0, 2);
 
-        // Affichage du rack de player1
         displayRack(player1.getTilesRack().getTiles());
+        setupBoardTargets();
     }
+
+    // ===================== BOUTON PLAY =====================
+
+    @FXML
+    private void onBtnPlay() {
+        if (player1.getNbAction() >= 1) {
+            playMode = true;
+            highlightRack(true);
+        } else {
+            highlightRack(false);
+        }
+    }
+
+    // ===================== AFFICHAGE RACK =====================
 
     private void displayRack(ArrayList<Tiles> tiles) {
         List<ImageView> slots = List.of(rackCard1, rackCard2, rackCard3, rackCard4, rackCard5);
 
         for (int i = 0; i < slots.size(); i++) {
+            ImageView slot = slots.get(i);
             if (i < tiles.size()) {
-                Tiles tile = tiles.get(i);
-                String imagePath = "/latice/view/tile/" + getImageName(tile);
-                Image img = new Image(getClass().getResourceAsStream(imagePath));
-                slots.get(i).setImage(img);
+                slot.setImage(loadTileImage(tiles.get(i)));
+                setupDragSource(slot, i);
             } else {
-                slots.get(i).setImage(null);
+                slot.setImage(null);
+                slot.setOnDragDetected(null);
             }
         }
     }
 
+    private void highlightRack(boolean canPlay) {
+        List<ImageView> slots = List.of(rackCard1, rackCard2, rackCard3, rackCard4, rackCard5);
+        String style = canPlay
+            ? "-fx-effect: dropshadow(gaussian, limegreen, 12, 0.8, 0, 0);"
+            : "-fx-effect: dropshadow(gaussian, red, 12, 0.8, 0, 0);";
+        slots.forEach(s -> s.setStyle(style));
+    }
+
+    private void clearRackHighlight() {
+        List.of(rackCard1, rackCard2, rackCard3, rackCard4, rackCard5)
+            .forEach(s -> s.setStyle(""));
+    }
+
+    // ===================== SOURCE DU DRAG =====================
+
+    private void setupDragSource(ImageView iv, int tileIndex) {
+        iv.setOnDragDetected(event -> {
+            if (!playMode) {
+                event.consume();
+                return;
+            }
+            Dragboard db = iv.startDragAndDrop(TransferMode.MOVE);
+            db.setDragView(iv.getImage(), 25, 25);
+
+            ClipboardContent content = new ClipboardContent();
+            content.put(TILE_FORMAT, tileIndex);
+            db.setContent(content);
+
+            event.consume();
+        });
+    }
+
+    // ===================== CIBLES DU DRAG =====================
+
+    private void setupBoardTargets() {
+        gameGrid.getChildren().forEach(node -> {
+            if (node instanceof ImageView cellIV) {
+
+                cellIV.setOnDragOver(event -> {
+                    if (playMode
+                            && event.getGestureSource() != cellIV
+                            && event.getDragboard().hasContent(TILE_FORMAT)
+                            && cellIV.getUserData() == null) {
+                        event.acceptTransferModes(TransferMode.MOVE);
+                    }
+                    event.consume();
+                });
+
+                cellIV.setOnDragEntered(event -> {
+                    if (playMode
+                            && event.getDragboard().hasContent(TILE_FORMAT)
+                            && cellIV.getUserData() == null) {
+                        cellIV.setStyle("-fx-effect: dropshadow(gaussian, gold, 10, 0.8, 0, 0);");
+                    }
+                    event.consume();
+                });
+
+                cellIV.setOnDragExited(event -> {
+                    cellIV.setStyle("");
+                    event.consume();
+                });
+
+                cellIV.setOnDragDropped(event -> {
+                    Dragboard db = event.getDragboard();
+                    boolean success = false;
+
+                    if (playMode && db.hasContent(TILE_FORMAT)) {
+                        int tileIndex = (int) db.getContent(TILE_FORMAT);
+                        ArrayList<Tiles> rack = player1.getTilesRack().getTiles();
+
+                        if (tileIndex < rack.size()) {
+                            Tiles tile = rack.get(tileIndex);
+
+                            cellIV.setImage(loadTileImage(tile));
+                            cellIV.setUserData(tile);
+
+                            player1.getTilesRack().rmTile(tileIndex);
+                            player1.decrementAction();
+
+                            displayRack(player1.getTilesRack().getTiles());
+
+                            playMode = false;
+                            clearRackHighlight();
+
+                            success = true;
+                        }
+                    }
+
+                    event.setDropCompleted(success);
+                    event.consume();
+                });
+            }
+        });
+    }
+
+    // ===================== UTILITAIRES =====================
+
+    private Image loadTileImage(Tiles tile) {
+        String imagePath = "/latice/view/tile/" + getImageName(tile);
+        return new Image(getClass().getResourceAsStream(imagePath));
+    }
+
     private String getImageName(Tiles tile) {
-        String shape = tile.getShapes().name().toLowerCase();   // "bird", "feather", etc.
-        String color = getColorCode(tile.getColors());           // "g", "y", etc.
+        String shape = tile.getShapes().name().toLowerCase();
+        String color = getColorCode(tile.getColors());
         return shape + "_" + color + ".png";
     }
 
