@@ -19,6 +19,10 @@ public class TilesRack {
 	}
 
 
+	public Deck getDeck() {
+		return deck;
+	}
+
 	@Override
 	public String toString() {
 	    String result = "TilesRack [tilesNumber=" + tiles.size() + ",\n";
@@ -59,10 +63,10 @@ public class TilesRack {
 		ArrayList<Tiles> tilesExchange = new ArrayList<>();
 		for (int i = 0; i < this.tiles.size(); i++) {
 			tilesExchange.add(this.tiles.get(i));
-			this.tiles.set(i, deck.getTiles().get(0));
+			this.tiles.set(i, deck.getTiles().get(i));
 			deck.rmFirstTile();
 		}
-		deck.setTiles(tilesExchange);
+		deck.addTiles(tilesExchange);
 	}
 
 	public void rmTile(int tileIndex) {

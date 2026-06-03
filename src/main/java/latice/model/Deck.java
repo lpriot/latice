@@ -40,5 +40,10 @@ public class Deck {
 
 	}
 	
+	public void addTiles(ArrayList<Tiles> tiles) {
+		this.tiles.addAll(tiles);
+		this.tilesNumber=this.tiles.size();
+	}
+	
 
 }
