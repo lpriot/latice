@@ -69,5 +69,9 @@ public class TilesRack {
 		this.tiles.remove(tileIndex);
 	}
 	
+	public Deck getDeck() {
+	    return deck;
+	}
+	
 
 }
