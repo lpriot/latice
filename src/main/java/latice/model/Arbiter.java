@@ -3,7 +3,6 @@ package latice.model;
 import java.util.ArrayList;
 import java.util.Scanner;
 
-import latice.application.LaticeApplicationConsole.ActionResult;
 
 public class Arbiter {
 	private int winner = 0;
