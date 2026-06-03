@@ -1,0 +1,452 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.RowConstraints?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<!--dim pc : Width 1020 x 768 Height-->
+
+<BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="600.0" prefWidth="700.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="latice.controller.LaticeGameController">
+   <bottom>
+      <HBox alignment="CENTER" prefHeight="75.0" prefWidth="750.0" spacing="50.0" BorderPane.alignment="CENTER">
+         <children>
+            <ImageView fx:id="rackCard1" fitHeight="50.0" fitWidth="50.0" pickOnBounds="true" preserveRatio="true" />
+            <ImageView fx:id="rackCard2" fitHeight="50.0" fitWidth="50.0" pickOnBounds="true" preserveRatio="true" />
+            <ImageView fx:id="rackCard3" fitHeight="50.0" fitWidth="50.0" pickOnBounds="true" preserveRatio="true" />
+            <ImageView fx:id="rackCard4" fitHeight="50.0" fitWidth="50.0" pickOnBounds="true" preserveRatio="true" />
+            <ImageView fx:id="rackCard5" fitHeight="50.0" fitWidth="50.0" pickOnBounds="true" preserveRatio="true" />
+         </children>
+         <padding>
+            <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
+         </padding>
+      </HBox>
+   </bottom>
+   <left>
+      <VBox alignment="CENTER" prefHeight="200.0" prefWidth="125.0" spacing="25.0" BorderPane.alignment="CENTER">
+         <children>
+            <Button fx:id="btnPlay" alignment="CENTER" maxWidth="1.7976931348623157E308" mnemonicParsing="false" text="Play" />
+            <Button fx:id="btnBuy" maxWidth="1.7976931348623157E308" mnemonicParsing="false" text="Buy" />
+            <Button fx:id="btnExchange" maxWidth="1.7976931348623157E308" mnemonicParsing="false" text="Exchange" />
+            <Button fx:id="btnPass" maxWidth="1.7976931348623157E308" mnemonicParsing="false" text="Pass" />
+         </children>
+         <padding>
+            <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
+         </padding></VBox>
+   </left>
+   <right>
+      <VBox alignment="CENTER" prefHeight="200.0" prefWidth="125.0" spacing="25.0" BorderPane.alignment="CENTER">
+         <children>
+            <GridPane alignment="CENTER" hgap="10.0" vgap="25.0">
+              <columnConstraints>
+                <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+                <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+              </columnConstraints>
+              <rowConstraints>
+                <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                  <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                  <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+              </rowConstraints>
+               <children>
+                  <Label fx:id="lblRound" alignment="CENTER" text="ROUND" GridPane.halignment="CENTER" />
+                  <Label fx:id="lblPlayer" text="Player :" GridPane.halignment="CENTER" GridPane.rowIndex="1" />
+                  <Label fx:id="lblAction" text="Actions : " GridPane.halignment="CENTER" GridPane.rowIndex="2" />
+                  <Label fx:id="lblPoints" text="Points : " GridPane.halignment="CENTER" GridPane.rowIndex="3" />
+                  <Label fx:id="lblDeck" text="Deck : " GridPane.halignment="CENTER" GridPane.rowIndex="4" />
+                  <Label fx:id="lblRoundValue" alignment="CENTER" text="numR" GridPane.columnIndex="1" GridPane.halignment="CENTER" />
+                  <Label fx:id="lblPlayerValue" text="pj1/2" GridPane.columnIndex="1" GridPane.halignment="CENTER" GridPane.rowIndex="1" />
+                  <Label fx:id="lblActionValue" text="nbA" GridPane.columnIndex="1" GridPane.halignment="CENTER" GridPane.rowIndex="2" />
+                  <Label fx:id="lblPointsValue" text="nbP" GridPane.columnIndex="1" GridPane.halignment="CENTER" GridPane.rowIndex="3" />
+                  <Label fx:id="lblDeckValue" text="nbTiles" GridPane.columnIndex="1" GridPane.halignment="CENTER" GridPane.rowIndex="4" />
+               </children>
+               <VBox.margin>
+                  <Insets bottom="5.0" left="5.0" right="5.0" top="5.0" />
+               </VBox.margin>
+            </GridPane>
+         </children></VBox>
+   </right>
+   <center>
+      <GridPane fx:id="gameGrid" minHeight="-Infinity" minWidth="-Infinity" prefHeight="450.0" prefWidth="450.0" BorderPane.alignment="CENTER">
+        <columnConstraints>
+            <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+            <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+            <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+            <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+            <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+            <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+            <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+          <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+          <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+        </columnConstraints>
+        <rowConstraints>
+            <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+            <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+            <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+            <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+            <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+            <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+          <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+          <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+          <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+        </rowConstraints>
+         <children>
+            <ImageView fx:id="cell1" fitHeight="50.0" fitWidth="50.0" pickOnBounds="true" preserveRatio="true">
+               <image>
+                  <Image url="@/latice/view/type/bg_sun.png" />
+               </image></ImageView>
+            <ImageView fx:id="cell2" fitHeight="50.0" fitWidth="50.0" pickOnBounds="true" preserveRatio="true" GridPane.columnIndex="1">
+               <image>
+                  <Image url="@/latice/view/type/bg_sea.png" />
+               </image></ImageView>
+            <ImageView fx:id="cell3" fitHeight="50.0" fitWidth="50.0" pickOnBounds="true" preserveRatio="true" GridPane.columnIndex="2">
+               <image>
+                  <Image url="@/latice/view/type/bg_sea.png" />
+               </image></ImageView>
+            <ImageView fx:id="cell4" fitHeight="50.0" fitWidth="50.0" pickOnBounds="true" preserveRatio="true" GridPane.columnIndex="3">
+               <image>
+                  <Image url="@/latice/view/type/bg_sea.png" />
+               </image></ImageView>
+            <ImageView fx:id="cell5" fitHeight="50.0" fitWidth="50.0" pickOnBounds="true" preserveRatio="true" GridPane.columnIndex="4">
+               <image>
+                  <Image url="@/latice/view/type/bg_sun.png" />
+               </image></ImageView>
+            <ImageView fx:id="cell6" fitHeight="50.0" fitWidth="50.0" pickOnBounds="true" preserveRatio="true" GridPane.columnIndex="5">
+               <image>
+                  <Image url="@/latice/view/type/bg_sea.png" />
+               </image></ImageView>
+            <ImageView fx:id="cell7" fitHeight="50.0" fitWidth="50.0" pickOnBounds="true" preserveRatio="true" GridPane.columnIndex="6">
+               <image>
+                  <Image url="@/latice/view/type/bg_sea.png" />
+               </image></ImageView>
+            <ImageView fx:id="cell8" fitHeight="50.0" fitWidth="50.0" pickOnBounds="true" preserveRatio="true" GridPane.columnIndex="7">
+               <image>
+                  <Image url="@/latice/view/type/bg_sea.png" />
+               </image></ImageView>
+            <ImageView fx:id="cell9" fitHeight="50.0" fitWidth="50.0" pickOnBounds="true" preserveRatio="true" GridPane.columnIndex="8">
+               <image>
+                  <Image url="@/latice/view/type/bg_sun.png" />
+               </image></ImageView>
+            <ImageView fx:id="cell10" fitHeight="50.0" fitWidth="50.0" pickOnBounds="true" preserveRatio="true" GridPane.rowIndex="1">
+               <image>
+                  <Image url="@/latice/view/type/bg_sea.png" />
+               </image></ImageView>
+            <ImageView fx:id="cell11" fitHeight="50.0" fitWidth="50.0" pickOnBounds="true" preserveRatio="true" GridPane.columnIndex="2" GridPane.rowIndex="1">
+               <image>
+                  <Image url="@/latice/view/type/bg_sea.png" />
+               </image></ImageView>
+            <ImageView fx:id="cell12" fitHeight="50.0" fitWidth="50.0" pickOnBounds="true" preserveRatio="true" GridPane.columnIndex="3" GridPane.rowIndex="1">
+               <image>
+                  <Image url="@/latice/view/type/bg_sea.png" />
+               </image></ImageView>
+            <ImageView fx:id="cell13" fitHeight="50.0" fitWidth="50.0" pickOnBounds="true" preserveRatio="true" GridPane.columnIndex="4" GridPane.rowIndex="1">
+               <image>
+                  <Image url="@/latice/view/type/bg_sea.png" />
+               </image></ImageView>
+            <ImageView fx:id="cell14" fitHeight="50.0" fitWidth="50.0" pickOnBounds="true" preserveRatio="true" GridPane.columnIndex="5" GridPane.rowIndex="1">
+               <image>
+                  <Image url="@/latice/view/type/bg_sea.png" />
+               </image></ImageView>
+            <ImageView fx:id="cell15" fitHeight="50.0" fitWidth="50.0" pickOnBounds="true" preserveRatio="true" GridPane.columnIndex="6" GridPane.rowIndex="1">
+               <image>
+                  <Image url="@/latice/view/type/bg_sea.png" />
+               </image></ImageView>
+            <ImageView fx:id="cell16" fitHeight="50.0" fitWidth="50.0" pickOnBounds="true" preserveRatio="true" GridPane.columnIndex="7" GridPane.rowIndex="1">
+               <image>
+                  <Image url="@/latice/view/type/bg_sun.png" />
+               </image></ImageView>
+            <ImageView fx:id="cell17" fitHeight="50.0" fitWidth="50.0" pickOnBounds="true" preserveRatio="true" GridPane.columnIndex="8" GridPane.rowIndex="1">
+               <image>
+                  <Image url="@/latice/view/type/bg_sea.png" />
+               </image></ImageView>
+            <ImageView fx:id="cell18" fitHeight="50.0" fitWidth="50.0" pickOnBounds="true" preserveRatio="true" GridPane.rowIndex="2">
+               <image>
+                  <Image url="@/latice/view/type/bg_sea.png" />
+               </image></ImageView>
+            <ImageView fx:id="cell19" fitHeight="50.0" fitWidth="50.0" pickOnBounds="true" preserveRatio="true" GridPane.columnIndex="1" GridPane.rowIndex="2">
+               <image>
+                  <Image url="@/latice/view/type/bg_sea.png" />
+               </image></ImageView>
+            <ImageView fx:id="cell20" fitHeight="50.0" fitWidth="50.0" pickOnBounds="true" preserveRatio="true" GridPane.columnIndex="2" GridPane.rowIndex="2">
+               <image>
+                  <Image url="@/latice/view/type/bg_sun.png" />
+               </image></ImageView>
+            <ImageView fx:id="cell21" fitHeight="50.0" fitWidth="50.0" pickOnBounds="true" preserveRatio="true" GridPane.columnIndex="3" GridPane.rowIndex="2">
+               <image>
+                  <Image url="@/latice/view/type/bg_sea.png" />
+               </image></ImageView>
+            <ImageView fx:id="cell22" fitHeight="50.0" fitWidth="50.0" pickOnBounds="true" preserveRatio="true" GridPane.columnIndex="4" GridPane.rowIndex="2">
+               <image>
+                  <Image url="@/latice/view/type/bg_sea.png" />
+               </image></ImageView>
+            <ImageView fx:id="cell23" fitHeight="50.0" fitWidth="50.0" pickOnBounds="true" preserveRatio="true" GridPane.columnIndex="5" GridPane.rowIndex="2">
+               <image>
+                  <Image url="@/latice/view/type/bg_sea.png" />
+               </image></ImageView>
+            <ImageView fx:id="cell24" fitHeight="50.0" fitWidth="50.0" pickOnBounds="true" preserveRatio="true" GridPane.columnIndex="6" GridPane.rowIndex="2">
+               <image>
+                  <Image url="@/latice/view/type/bg_sun.png" />
+               </image></ImageView>
+            <ImageView fx:id="cell25" fitHeight="50.0" fitWidth="50.0" pickOnBounds="true" preserveRatio="true" GridPane.columnIndex="7" GridPane.rowIndex="2">
+               <image>
+                  <Image url="@/latice/view/type/bg_sea.png" />
+               </image></ImageView>
+            <ImageView fx:id="cell26" fitHeight="50.0" fitWidth="50.0" pickOnBounds="true" preserveRatio="true" GridPane.columnIndex="8" GridPane.rowIndex="2">
+               <image>
+                  <Image url="@/latice/view/type/bg_sea.png" />
+               </image></ImageView>
+            <ImageView fx:id="cell27" fitHeight="50.0" fitWidth="50.0" pickOnBounds="true" preserveRatio="true" GridPane.rowIndex="3">
+               <image>
+                  <Image url="@/latice/view/type/bg_sea.png" />
+               </image></ImageView>
+            <ImageView fx:id="cell28" fitHeight="50.0" fitWidth="50.0" pickOnBounds="true" preserveRatio="true" GridPane.columnIndex="1" GridPane.rowIndex="3">
+               <image>
+                  <Image url="@/latice/view/type/bg_sea.png" />
+               </image></ImageView>
+            <ImageView fx:id="cell29" fitHeight="50.0" fitWidth="50.0" pickOnBounds="true" preserveRatio="true" GridPane.columnIndex="2" GridPane.rowIndex="3">
+               <image>
+                  <Image url="@/latice/view/type/bg_sea.png" />
+               </image></ImageView>
+            <ImageView fx:id="cell30" fitHeight="50.0" fitWidth="50.0" pickOnBounds="true" preserveRatio="true" GridPane.columnIndex="3" GridPane.rowIndex="3">
+               <image>
+                  <Image url="@/latice/view/type/bg_sea.png" />
+               </image></ImageView>
+            <ImageView fx:id="cell31" fitHeight="50.0" fitWidth="50.0" pickOnBounds="true" preserveRatio="true" GridPane.columnIndex="4" GridPane.rowIndex="3">
+               <image>
+                  <Image url="@/latice/view/type/bg_sea.png" />
+               </image></ImageView>
+            <ImageView fx:id="cell32" fitHeight="50.0" fitWidth="50.0" pickOnBounds="true" preserveRatio="true" GridPane.columnIndex="5" GridPane.rowIndex="3">
+               <image>
+                  <Image url="@/latice/view/type/bg_sea.png" />
+               </image></ImageView>
+            <ImageView fx:id="cell33" fitHeight="50.0" fitWidth="50.0" pickOnBounds="true" preserveRatio="true" GridPane.columnIndex="6" GridPane.rowIndex="3">
+               <image>
+                  <Image url="@/latice/view/type/bg_sea.png" />
+               </image></ImageView>
+            <ImageView fx:id="cell34" fitHeight="50.0" fitWidth="50.0" pickOnBounds="true" preserveRatio="true" GridPane.columnIndex="7" GridPane.rowIndex="3">
+               <image>
+                  <Image url="@/latice/view/type/bg_sea.png" />
+               </image></ImageView>
+            <ImageView fx:id="cell35" fitHeight="50.0" fitWidth="50.0" pickOnBounds="true" preserveRatio="true" GridPane.columnIndex="8" GridPane.rowIndex="3">
+               <image>
+                  <Image url="@/latice/view/type/bg_sea.png" />
+               </image></ImageView>
+            <ImageView fx:id="cell36" fitHeight="50.0" fitWidth="50.0" pickOnBounds="true" preserveRatio="true" GridPane.rowIndex="4">
+               <image>
+                  <Image url="@/latice/view/type/bg_sun.png" />
+               </image></ImageView>
+            <ImageView fx:id="cell37" fitHeight="50.0" fitWidth="50.0" pickOnBounds="true" preserveRatio="true" GridPane.columnIndex="1" GridPane.rowIndex="4">
+               <image>
+                  <Image url="@/latice/view/type/bg_sea.png" />
+               </image></ImageView>
+            <ImageView fx:id="cell38" fitHeight="50.0" fitWidth="50.0" pickOnBounds="true" preserveRatio="true" GridPane.columnIndex="2" GridPane.rowIndex="4">
+               <image>
+                  <Image url="@/latice/view/type/bg_sea.png" />
+               </image></ImageView>
+            <ImageView fx:id="cell39" fitHeight="50.0" fitWidth="50.0" pickOnBounds="true" preserveRatio="true" GridPane.columnIndex="3" GridPane.rowIndex="4">
+               <image>
+                  <Image url="@/latice/view/type/bg_sea.png" />
+               </image></ImageView>
+            <ImageView fx:id="cell40" fitHeight="50.0" fitWidth="50.0" pickOnBounds="true" preserveRatio="true" GridPane.columnIndex="4" GridPane.rowIndex="4">
+               <image>
+                  <Image url="@/latice/view/type/bg_moon.png" />
+               </image></ImageView>
+            <ImageView fx:id="cell41" fitHeight="50.0" fitWidth="50.0" pickOnBounds="true" preserveRatio="true" GridPane.columnIndex="5" GridPane.rowIndex="4">
+               <image>
+                  <Image url="@/latice/view/type/bg_sea.png" />
+               </image></ImageView>
+            <ImageView fx:id="cell42" fitHeight="50.0" fitWidth="50.0" pickOnBounds="true" preserveRatio="true" GridPane.columnIndex="6" GridPane.rowIndex="4">
+               <image>
+                  <Image url="@/latice/view/type/bg_sea.png" />
+               </image></ImageView>
+            <ImageView fx:id="cell43" fitHeight="50.0" fitWidth="50.0" pickOnBounds="true" preserveRatio="true" GridPane.columnIndex="7" GridPane.rowIndex="4">
+               <image>
+                  <Image url="@/latice/view/type/bg_sea.png" />
+               </image></ImageView>
+            <ImageView fx:id="cell44" fitHeight="50.0" fitWidth="50.0" pickOnBounds="true" preserveRatio="true" GridPane.columnIndex="8" GridPane.rowIndex="4">
+               <image>
+                  <Image url="@/latice/view/type/bg_sun.png" />
+               </image></ImageView>
+            <ImageView fx:id="cell45" fitHeight="50.0" fitWidth="50.0" pickOnBounds="true" preserveRatio="true" GridPane.rowIndex="5">
+               <image>
+                  <Image url="@/latice/view/type/bg_sea.png" />
+               </image></ImageView>
+            <ImageView fx:id="cell46" fitHeight="50.0" fitWidth="50.0" pickOnBounds="true" preserveRatio="true" GridPane.columnIndex="1" GridPane.rowIndex="5">
+               <image>
+                  <Image url="@/latice/view/type/bg_sea.png" />
+               </image></ImageView>
+            <ImageView fx:id="cell47" fitHeight="50.0" fitWidth="50.0" pickOnBounds="true" preserveRatio="true" GridPane.columnIndex="2" GridPane.rowIndex="5">
+               <image>
+                  <Image url="@/latice/view/type/bg_sea.png" />
+               </image></ImageView>
+            <ImageView fx:id="cell48" fitHeight="50.0" fitWidth="50.0" pickOnBounds="true" preserveRatio="true" GridPane.columnIndex="3" GridPane.rowIndex="5">
+               <image>
+                  <Image url="@/latice/view/type/bg_sea.png" />
+               </image></ImageView>
+            <ImageView fx:id="cell49" fitHeight="50.0" fitWidth="50.0" pickOnBounds="true" preserveRatio="true" GridPane.columnIndex="4" GridPane.rowIndex="5">
+               <image>
+                  <Image url="@/latice/view/type/bg_sea.png" />
+               </image></ImageView>
+            <ImageView fx:id="cell50" fitHeight="50.0" fitWidth="50.0" pickOnBounds="true" preserveRatio="true" GridPane.columnIndex="5" GridPane.rowIndex="5">
+               <image>
+                  <Image url="@/latice/view/type/bg_sea.png" />
+               </image></ImageView>
+            <ImageView fx:id="cell51" fitHeight="50.0" fitWidth="50.0" pickOnBounds="true" preserveRatio="true" GridPane.columnIndex="6" GridPane.rowIndex="5">
+               <image>
+                  <Image url="@/latice/view/type/bg_sea.png" />
+               </image></ImageView>
+            <ImageView fx:id="cell52" fitHeight="50.0" fitWidth="50.0" pickOnBounds="true" preserveRatio="true" GridPane.columnIndex="7" GridPane.rowIndex="5">
+               <image>
+                  <Image url="@/latice/view/type/bg_sea.png" />
+               </image></ImageView>
+            <ImageView fx:id="cell53" fitHeight="50.0" fitWidth="50.0" pickOnBounds="true" preserveRatio="true" GridPane.columnIndex="8" GridPane.rowIndex="5">
+               <image>
+                  <Image url="@/latice/view/type/bg_sea.png" />
+               </image></ImageView>
+            <ImageView fx:id="cell54" fitHeight="50.0" fitWidth="50.0" pickOnBounds="true" preserveRatio="true" GridPane.rowIndex="6">
+               <image>
+                  <Image url="@/latice/view/type/bg_sea.png" />
+               </image></ImageView>
+            <ImageView fx:id="cell55" fitHeight="50.0" fitWidth="50.0" pickOnBounds="true" preserveRatio="true" GridPane.columnIndex="1" GridPane.rowIndex="6">
+               <image>
+                  <Image url="@/latice/view/type/bg_sea.png" />
+               </image></ImageView>
+            <ImageView fx:id="cell56" fitHeight="50.0" fitWidth="50.0" pickOnBounds="true" preserveRatio="true" GridPane.columnIndex="2" GridPane.rowIndex="6">
+               <image>
+                  <Image url="@/latice/view/type/bg_sun.png" />
+               </image></ImageView>
+            <ImageView fx:id="cell57" fitHeight="50.0" fitWidth="50.0" pickOnBounds="true" preserveRatio="true" GridPane.columnIndex="3" GridPane.rowIndex="6">
+               <image>
+                  <Image url="@/latice/view/type/bg_sea.png" />
+               </image></ImageView>
+            <ImageView fx:id="cell58" fitHeight="50.0" fitWidth="50.0" pickOnBounds="true" preserveRatio="true" GridPane.columnIndex="4" GridPane.rowIndex="6">
+               <image>
+                  <Image url="@/latice/view/type/bg_sea.png" />
+               </image></ImageView>
+            <ImageView fx:id="cell59" fitHeight="50.0" fitWidth="50.0" pickOnBounds="true" preserveRatio="true" GridPane.columnIndex="5" GridPane.rowIndex="6">
+               <image>
+                  <Image url="@/latice/view/type/bg_sea.png" />
+               </image></ImageView>
+            <ImageView fx:id="cell60" fitHeight="50.0" fitWidth="50.0" pickOnBounds="true" preserveRatio="true" GridPane.columnIndex="6" GridPane.rowIndex="6">
+               <image>
+                  <Image url="@/latice/view/type/bg_sun.png" />
+               </image></ImageView>
+            <ImageView fx:id="cell61" fitHeight="50.0" fitWidth="50.0" pickOnBounds="true" preserveRatio="true" GridPane.columnIndex="7" GridPane.rowIndex="6">
+               <image>
+                  <Image url="@/latice/view/type/bg_sea.png" />
+               </image></ImageView>
+            <ImageView fx:id="cell62" fitHeight="50.0" fitWidth="50.0" pickOnBounds="true" preserveRatio="true" GridPane.columnIndex="8" GridPane.rowIndex="6">
+               <image>
+                  <Image url="@/latice/view/type/bg_sea.png" />
+               </image></ImageView>
+            <ImageView fx:id="cell63" fitHeight="50.0" fitWidth="50.0" pickOnBounds="true" preserveRatio="true" GridPane.rowIndex="7">
+               <image>
+                  <Image url="@/latice/view/type/bg_sea.png" />
+               </image></ImageView>
+            <ImageView fx:id="cell64" fitHeight="50.0" fitWidth="50.0" pickOnBounds="true" preserveRatio="true" GridPane.columnIndex="1" GridPane.rowIndex="7">
+               <image>
+                  <Image url="@/latice/view/type/bg_sun.png" />
+               </image></ImageView>
+            <ImageView fx:id="cell65" fitHeight="50.0" fitWidth="50.0" pickOnBounds="true" preserveRatio="true" GridPane.columnIndex="2" GridPane.rowIndex="7">
+               <image>
+                  <Image url="@/latice/view/type/bg_sea.png" />
+               </image></ImageView>
+            <ImageView fx:id="cell66" fitHeight="50.0" fitWidth="50.0" pickOnBounds="true" preserveRatio="true" GridPane.columnIndex="3" GridPane.rowIndex="7">
+               <image>
+                  <Image url="@/latice/view/type/bg_sea.png" />
+               </image></ImageView>
+            <ImageView fx:id="cell67" fitHeight="50.0" fitWidth="50.0" pickOnBounds="true" preserveRatio="true" GridPane.columnIndex="4" GridPane.rowIndex="7">
+               <image>
+                  <Image url="@/latice/view/type/bg_sea.png" />
+               </image></ImageView>
+            <ImageView fx:id="cell68" fitHeight="50.0" fitWidth="50.0" pickOnBounds="true" preserveRatio="true" GridPane.columnIndex="5" GridPane.rowIndex="7">
+               <image>
+                  <Image url="@/latice/view/type/bg_sea.png" />
+               </image></ImageView>
+            <ImageView fx:id="cell69" fitHeight="50.0" fitWidth="50.0" pickOnBounds="true" preserveRatio="true" GridPane.columnIndex="6" GridPane.rowIndex="7">
+               <image>
+                  <Image url="@/latice/view/type/bg_sea.png" />
+               </image></ImageView>
+            <ImageView fx:id="cell70" fitHeight="50.0" fitWidth="50.0" pickOnBounds="true" preserveRatio="true" GridPane.columnIndex="7" GridPane.rowIndex="7">
+               <image>
+                  <Image url="@/latice/view/type/bg_sun.png" />
+               </image></ImageView>
+            <ImageView fx:id="cell71" fitHeight="50.0" fitWidth="50.0" pickOnBounds="true" preserveRatio="true" GridPane.columnIndex="8" GridPane.rowIndex="7">
+               <image>
+                  <Image url="@/latice/view/type/bg_sea.png" />
+               </image></ImageView>
+            <ImageView fx:id="cell72" fitHeight="50.0" fitWidth="50.0" pickOnBounds="true" preserveRatio="true" GridPane.rowIndex="8">
+               <image>
+                  <Image url="@/latice/view/type/bg_sun.png" />
+               </image></ImageView>
+            <ImageView fx:id="cell73" fitHeight="50.0" fitWidth="50.0" pickOnBounds="true" preserveRatio="true" GridPane.columnIndex="1" GridPane.rowIndex="8">
+               <image>
+                  <Image url="@/latice/view/type/bg_sea.png" />
+               </image></ImageView>
+            <ImageView fx:id="cell74" fitHeight="50.0" fitWidth="50.0" pickOnBounds="true" preserveRatio="true" GridPane.columnIndex="2" GridPane.rowIndex="8">
+               <image>
+                  <Image url="@/latice/view/type/bg_sea.png" />
+               </image></ImageView>
+            <ImageView fx:id="cell75" fitHeight="50.0" fitWidth="50.0" pickOnBounds="true" preserveRatio="true" GridPane.columnIndex="3" GridPane.rowIndex="8">
+               <image>
+                  <Image url="@/latice/view/type/bg_sea.png" />
+               </image></ImageView>
+            <ImageView fx:id="cell76" fitHeight="50.0" fitWidth="50.0" pickOnBounds="true" preserveRatio="true" GridPane.columnIndex="4" GridPane.rowIndex="8">
+               <image>
+                  <Image url="@/latice/view/type/bg_sun.png" />
+               </image></ImageView>
+            <ImageView fx:id="cell77" fitHeight="50.0" fitWidth="50.0" pickOnBounds="true" preserveRatio="true" GridPane.columnIndex="5" GridPane.rowIndex="8">
+               <image>
+                  <Image url="@/latice/view/type/bg_sea.png" />
+               </image></ImageView>
+            <ImageView fx:id="cell78" fitHeight="50.0" fitWidth="50.0" pickOnBounds="true" preserveRatio="true" GridPane.columnIndex="6" GridPane.rowIndex="8">
+               <image>
+                  <Image url="@/latice/view/type/bg_sea.png" />
+               </image></ImageView>
+            <ImageView fx:id="cell79" fitHeight="50.0" fitWidth="50.0" pickOnBounds="true" preserveRatio="true" GridPane.columnIndex="7" GridPane.rowIndex="8">
+               <image>
+                  <Image url="@/latice/view/type/bg_sea.png" />
+               </image></ImageView>
+            <ImageView fx:id="cell80" fitHeight="50.0" fitWidth="50.0" pickOnBounds="true" preserveRatio="true" GridPane.columnIndex="8" GridPane.rowIndex="8">
+               <image>
+                  <Image url="@/latice/view/type/bg_sun.png" />
+               </image></ImageView>
+            <ImageView fx:id="cell81" fitHeight="50.0" fitWidth="50.0" pickOnBounds="true" preserveRatio="true" GridPane.columnIndex="1" GridPane.rowIndex="1">
+               <image>
+                  <Image url="@/latice/view/type/bg_sun.png" />
+               </image>
+            </ImageView>
+         </children>
+      </GridPane>
+   </center>
+   <top>
+      <HBox alignment="CENTER" prefHeight="75.0" prefWidth="700.0" spacing="100.0" BorderPane.alignment="CENTER">
+         <children>
+            <Label fx:id="lblPlayer1" text="pj1">
+               <font>
+                  <Font size="20.0" />
+               </font>
+            </Label>
+            <Label fx:id="lblVS" text="VS">
+               <font>
+                  <Font name="System Bold" size="25.0" />
+               </font>
+            </Label>
+            <Label fx:id="lblPlayer2" text="pj2">
+               <font>
+                  <Font size="20.0" />
+               </font>
+            </Label>
+         </children>
+      </HBox>
+   </top>
+</BorderPane>
