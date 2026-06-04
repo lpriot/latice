@@ -28,6 +28,7 @@ public class LaticeGameController {
     // --- Modèle ---
     private Player player1;
     private Player player2;
+    private Player currentPlayer;
 
     // --- État du mode play ---
     // Passe à true après clic sur btnPlay si nbAction >= 1
@@ -49,7 +50,9 @@ public class LaticeGameController {
         player1 = new Player(rackPlayerOne, 0, 1);
         player2 = new Player(rackPlayerTwo, 0, 2);
 
-        displayRack(player1.getTilesRack().getTiles());
+        currentPlayer = player1;
+
+        displayRack(currentPlayer.getTilesRack().getTiles());
         setupBoardTargets();
     }
 
@@ -57,7 +60,7 @@ public class LaticeGameController {
 
     @FXML
     private void onBtnPlay() {
-        if (player1.getNbAction() >= 1) {
+        if (currentPlayer.getNbAction() >= 1) {
             playMode = true;
             highlightRack(true);
         } else {
@@ -150,7 +153,7 @@ public class LaticeGameController {
 
                     if (playMode && db.hasContent(TILE_FORMAT)) {
                         int tileIndex = (int) db.getContent(TILE_FORMAT);
-                        ArrayList<Tiles> rack = player1.getTilesRack().getTiles();
+                        ArrayList<Tiles> rack = currentPlayer.getTilesRack().getTiles();
 
                         if (tileIndex < rack.size()) {
                             Tiles tile = rack.get(tileIndex);
@@ -158,10 +161,10 @@ public class LaticeGameController {
                             cellIV.setImage(loadTileImage(tile));
                             cellIV.setUserData(tile);
 
-                            player1.getTilesRack().rmTile(tileIndex);
-                            player1.decrementAction();
+                            currentPlayer.getTilesRack().rmTile(tileIndex);
+                            currentPlayer.decrementAction();
 
-                            displayRack(player1.getTilesRack().getTiles());
+                            displayRack(currentPlayer.getTilesRack().getTiles());
 
                             playMode = false;
                             clearRackHighlight();
