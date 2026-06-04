@@ -71,7 +71,9 @@ public class LaticeGameController {
     private void nextPlayer() {
         currentPlayer = (currentPlayer == player1) ? player2 : player1;
         currentPlayer.setNbAction(1);
+        currentPlayer.getTilesRack().pick();
         round++;
+        clearRackHighlight();
         displayRack(currentPlayer.getTilesRack().getTiles());
         updateRightPanel();
     }
