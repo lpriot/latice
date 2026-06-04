@@ -206,7 +206,7 @@ public class LaticeGameController {
                             clearRackHighlight();
 
                             success = true;
-                        }
+                        } 
                     }
 
                     event.setDropCompleted(success);
