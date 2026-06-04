@@ -35,9 +35,11 @@ public class LaticeGameController {
 
     private int round = 1;
     private boolean playMode = false;
+    private GameBoard board;
 
     @FXML
     public void initialize() {
+    	board = new GameBoard(9,9);
         Deck deckPlayerOne = new Deck(new ArrayList<>());
         Deck deckPlayerTwo = new Deck(new ArrayList<>());
         TilesFactory tilesFactory = new TilesFactory();
@@ -68,6 +70,7 @@ public class LaticeGameController {
 
     private void nextPlayer() {
         currentPlayer = (currentPlayer == player1) ? player2 : player1;
+        currentPlayer.setNbAction(1);
         round++;
         displayRack(currentPlayer.getTilesRack().getTiles());
         updateRightPanel();
@@ -247,25 +250,6 @@ public class LaticeGameController {
         }
     }
 
-    @FXML
-    private void onBuy() {
-        if (currentPlayer.buy()) {
-            updateRightPanel();
-        }
-    }
 
-    @FXML
-    private void onExchange() {
-        if (currentPlayer.exchange()) {
-            displayRack(currentPlayer.getTilesRack().getTiles());
-            updateRightPanel();
-        }
-    }
-
-    @FXML
-    private void onPass() {
-        currentPlayer.pass();
-        nextPlayer();
-    }
    
 }

@@ -44,8 +44,6 @@ public class Player {
             this.nbAction--;
         }
     }
-
-    public boolean exchange() {
     
     public boolean exchange() {
         if (this.nbAction < 1) {
@@ -59,24 +57,13 @@ public class Player {
         }
     }
 
-    public void pass() {
-        if (this.nbAction < 1) {
-            System.out.println("You dont have any actions !");
-            return false;
-        } else {
-            this.tilesRack.fillRack();
-            this.nbAction--;
-            return true;
-        }
-    }
+    
 
     public void pass() {
         this.nbAction = 0;
     }
 
-        this.nbAction--; // (AJOUT 3 : on consomme une action)
-        System.out.println("Player " + idPlayer + " passes.");
-    }
+
     
     public boolean buy() {
         int cost = 2;
