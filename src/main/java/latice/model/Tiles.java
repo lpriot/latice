@@ -1,30 +1,29 @@
 package latice.model;
 
-public class Tiles {
+import java.io.Serializable;
 
-	@Override
-	public String toString() {
-		return  colors.code() + shapes.code() + "\u001B[0m ";
-	}
+public class Tiles implements Serializable {
 
+    private static final long serialVersionUID = 1L;
 
-	private TileColors colors;
-	private TileShapes shapes;
-	
-	
-	public Tiles(TileColors colors, TileShapes shapes) {
-		this.colors = colors;
-		this.shapes = shapes;
-	}
+    @Override
+    public String toString() {
+        return colors.code() + shapes.code() + "\u001B[0m";
+    }
 
+    private TileColors colors;
+    private TileShapes shapes;
 
-	public TileColors getColors() {
-		return colors;
-	}
+    public Tiles(TileColors colors, TileShapes shapes) {
+        this.colors = colors;
+        this.shapes = shapes;
+    }
 
+    public TileColors getColors() {
+        return colors;
+    }
 
-	public TileShapes getShapes() {
-		return shapes;
-	}
-	
+    public TileShapes getShapes() {
+        return shapes;
+    }
 }

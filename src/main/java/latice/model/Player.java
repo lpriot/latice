@@ -6,6 +6,7 @@ public class Player {
     private int points;
     private int idPlayer;
     private int nbAction;
+
     
     public Player(TilesRack tilesRack, int points, int idPlayer) {
         this.tilesRack = tilesRack;
@@ -14,12 +15,10 @@ public class Player {
         this.nbAction = 1;
     }
 
-    // (AJOUT 1 : getter pour nbAction)
     public int getNbAction() {
         return nbAction;
     }
 
-    // (OPTIONNEL MAIS LOGIQUE : setter si besoin)
     public void setNbAction(int nbAction) {
         this.nbAction = nbAction;
     }
@@ -31,7 +30,7 @@ public class Player {
     public void setPoints(int points) {
         this.points = points;
     }
-    
+
     public TilesRack getTilesRack() {
         return tilesRack;
     }
@@ -39,6 +38,14 @@ public class Player {
     public int getIdPlayer() {
         return idPlayer;
     }
+
+    public void decrementAction() {
+        if (this.nbAction > 0) {
+            this.nbAction--;
+        }
+    }
+
+    public boolean exchange() {
     
     public boolean exchange() {
         if (this.nbAction < 1) {
@@ -55,8 +62,18 @@ public class Player {
     public void pass() {
         if (this.nbAction < 1) {
             System.out.println("You dont have any actions !");
-            return;
+            return false;
+        } else {
+            this.tilesRack.fillRack();
+            this.nbAction--;
+            return true;
         }
+    }
+
+    public void pass() {
+        this.nbAction = 0;
+    }
+
         this.nbAction--; // (AJOUT 3 : on consomme une action)
         System.out.println("Player " + idPlayer + " passes.");
     }
@@ -67,30 +84,34 @@ public class Player {
             System.out.println("You don't have enough points !");
             return false;
         } else {
-            this.points -= cost;
-            this.nbAction++; // (AJOUT 4 : on gagne une action)
+            this.nbAction++;
+            this.points = this.points - cost;
             return true;
         }
     }
-    
 
-    public boolean play(int x,int y,GameBoard board, int tileIndex) {
+    public boolean play(int x, int y, GameBoard board, int tileIndex) {
         if (this.nbAction < 1) {
             System.out.println("You dont have any actions !");
             return false;
-        } 
-        
+        }
+
         if (tileIndex < 0 || tileIndex >= this.tilesRack.getTiles().size()) {
-            System.out.println("Invalid tile Index !");
+            System.out.println("Invalid tile index !");
             return false;
         }
-        
+
         Tiles tile = this.tilesRack.getTiles().get(tileIndex);
-        
+
         if (!board.isValidPlacement(x, y, tile)) {
             System.out.println("Invalid placement !");
             return false;
         }
+
+        board.setPositionnedTile(x, y, tile);
+        this.tilesRack.rmTile(tileIndex);
+        this.tilesRack.pick();
+        this.nbAction--;
         
         board.setPositionnedTile(x, y, tile);
         this.tilesRack.rmTile(tileIndex);
@@ -102,7 +123,7 @@ public class Player {
             this.nbAction += 2;
             System.out.println("SUN BONUS ! +2 actions");
         }
-        
+
         return true;
     }
 }

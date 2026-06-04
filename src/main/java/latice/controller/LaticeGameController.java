@@ -4,6 +4,7 @@ import javafx.fxml.FXML;
 import javafx.scene.control.Label;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
+import javafx.scene.input.*;
 import javafx.scene.layout.GridPane;
 import latice.model.*;
 
@@ -26,35 +27,35 @@ public class LaticeGameController {
 
     @FXML private GridPane gameGrid;
 
+    private static final DataFormat TILE_FORMAT = new DataFormat("latice/tile-index");
+
     private Player player1;
     private Player player2;
     private Player currentPlayer;
 
-    private GameBoard board;
-
     private int round = 1;
+    private boolean playMode = false;
 
     @FXML
     public void initialize() {
+        Deck deckPlayerOne = new Deck(new ArrayList<>());
+        Deck deckPlayerTwo = new Deck(new ArrayList<>());
+        TilesFactory tilesFactory = new TilesFactory();
+        tilesFactory.createAndDistribute(deckPlayerOne, deckPlayerTwo);
 
-        board = new GameBoard(9, 9);
+        TilesRack rackPlayerOne = new TilesRack(deckPlayerOne);
+        TilesRack rackPlayerTwo = new TilesRack(deckPlayerTwo);
+        rackPlayerOne.pick();
+        rackPlayerTwo.pick();
 
-        Deck deck1 = new Deck(new ArrayList<>());
-        Deck deck2 = new Deck(new ArrayList<>());
-        TilesFactory.createAndDistribute(deck1, deck2);
-
-        TilesRack rack1 = new TilesRack(deck1);
-        TilesRack rack2 = new TilesRack(deck2);
-        rack1.pick();
-        rack2.pick();
-
-        player1 = new Player(rack1, 0, 1);
-        player2 = new Player(rack2, 0, 2);
+        player1 = new Player(rackPlayerOne, 0, 1);
+        player2 = new Player(rackPlayerTwo, 0, 2);
 
         currentPlayer = player1;
 
         displayRack(currentPlayer.getTilesRack().getTiles());
         updateRightPanel();
+        setupBoardTargets();
     }
 
     private void updateRightPanel() {
@@ -62,36 +63,162 @@ public class LaticeGameController {
         lblPlayerValue.setText("Player " + currentPlayer.getIdPlayer());
         lblActionValue.setText(String.valueOf(currentPlayer.getNbAction()));
         lblPointsValue.setText(String.valueOf(currentPlayer.getPoints()));
-        lblDeckValue.setText(
-                String.valueOf(currentPlayer.getTilesRack().getDeck().getTilesNumber())
-        );
+        lblDeckValue.setText(String.valueOf(currentPlayer.getTilesRack().getDeck().getTilesNumber()));
     }
 
     private void nextPlayer() {
         currentPlayer = (currentPlayer == player1) ? player2 : player1;
         round++;
-        updateRightPanel();
         displayRack(currentPlayer.getTilesRack().getTiles());
+        updateRightPanel();
+    }
+
+    @FXML
+    private void onBtnPlay() {
+        if (currentPlayer.getNbAction() >= 1) {
+            playMode = true;
+            highlightRack(true);
+        } else {
+            highlightRack(false);
+        }
+    }
+
+    @FXML
+    private void onBuy() {
+        if (currentPlayer.buy()) {
+            updateRightPanel();
+        }
+    }
+
+    @FXML
+    private void onExchange() {
+        if (currentPlayer.exchange()) {
+            displayRack(currentPlayer.getTilesRack().getTiles());
+            updateRightPanel();
+        }
+    }
+
+    @FXML
+    private void onPass() {
+        currentPlayer.pass();
+        nextPlayer();
     }
 
     private void displayRack(ArrayList<Tiles> tiles) {
         List<ImageView> slots = List.of(rackCard1, rackCard2, rackCard3, rackCard4, rackCard5);
 
         for (int i = 0; i < slots.size(); i++) {
+            ImageView slot = slots.get(i);
             if (i < tiles.size()) {
-                Tiles tile = tiles.get(i);
-                String imagePath = "/latice/view/tile/" + getImageName(tile);
-                Image img = new Image(getClass().getResourceAsStream(imagePath));
-                slots.get(i).setImage(img);
+                slot.setImage(loadTileImage(tiles.get(i)));
+                setupDragSource(slot, i);
             } else {
-                slots.get(i).setImage(null);
+                slot.setImage(null);
+                slot.setOnDragDetected(null);
             }
         }
     }
 
+    private void highlightRack(boolean canPlay) {
+        List<ImageView> slots = List.of(rackCard1, rackCard2, rackCard3, rackCard4, rackCard5);
+        String style = canPlay
+            ? "-fx-effect: dropshadow(gaussian, limegreen, 12, 0.8, 0, 0);"
+            : "-fx-effect: dropshadow(gaussian, red, 12, 0.8, 0, 0);";
+        slots.forEach(s -> s.setStyle(style));
+    }
+
+    private void clearRackHighlight() {
+        List.of(rackCard1, rackCard2, rackCard3, rackCard4, rackCard5)
+            .forEach(s -> s.setStyle(""));
+    }
+
+    private void setupDragSource(ImageView iv, int tileIndex) {
+        iv.setOnDragDetected(event -> {
+            if (!playMode) {
+                event.consume();
+                return;
+            }
+            Dragboard db = iv.startDragAndDrop(TransferMode.MOVE);
+            db.setDragView(iv.getImage(), 25, 25);
+
+            ClipboardContent content = new ClipboardContent();
+            content.put(TILE_FORMAT, tileIndex);
+            db.setContent(content);
+
+            event.consume();
+        });
+    }
+
+    private void setupBoardTargets() {
+        gameGrid.getChildren().forEach(node -> {
+            if (node instanceof ImageView cellIV) {
+
+                cellIV.setOnDragOver(event -> {
+                    if (playMode
+                            && event.getGestureSource() != cellIV
+                            && event.getDragboard().hasContent(TILE_FORMAT)
+                            && cellIV.getUserData() == null) {
+                        event.acceptTransferModes(TransferMode.MOVE);
+                    }
+                    event.consume();
+                });
+
+                cellIV.setOnDragEntered(event -> {
+                    if (playMode
+                            && event.getDragboard().hasContent(TILE_FORMAT)
+                            && cellIV.getUserData() == null) {
+                        cellIV.setStyle("-fx-effect: dropshadow(gaussian, gold, 10, 0.8, 0, 0);");
+                    }
+                    event.consume();
+                });
+
+                cellIV.setOnDragExited(event -> {
+                    cellIV.setStyle("");
+                    event.consume();
+                });
+
+                cellIV.setOnDragDropped(event -> {
+                    Dragboard db = event.getDragboard();
+                    boolean success = false;
+
+                    if (playMode && db.hasContent(TILE_FORMAT)) {
+                        int tileIndex = (int) db.getContent(TILE_FORMAT);
+                        ArrayList<Tiles> rack = currentPlayer.getTilesRack().getTiles();
+
+                        if (tileIndex < rack.size()) {
+                            Tiles tile = rack.get(tileIndex);
+
+                            cellIV.setImage(loadTileImage(tile));
+                            cellIV.setUserData(tile);
+
+                            currentPlayer.getTilesRack().rmTile(tileIndex);
+                            currentPlayer.decrementAction();
+
+                            displayRack(currentPlayer.getTilesRack().getTiles());
+                            updateRightPanel();
+
+                            playMode = false;
+                            clearRackHighlight();
+
+                            success = true;
+                        }
+                    }
+
+                    event.setDropCompleted(success);
+                    event.consume();
+                });
+            }
+        });
+    }
+
+    private Image loadTileImage(Tiles tile) {
+        String imagePath = "/latice/view/tile/" + getImageName(tile);
+        return new Image(getClass().getResourceAsStream(imagePath));
+    }
+
     private String getImageName(Tiles tile) {
-        String shape = tile.getShapes().name().toLowerCase();   // "bird", "feather", etc.
-        String color = getColorCode(tile.getColors());           // "g", "y", etc.
+        String shape = tile.getShapes().name().toLowerCase();
+        String color = getColorCode(tile.getColors());
         return shape + "_" + color + ".png";
     }
 
