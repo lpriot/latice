@@ -38,7 +38,6 @@ public class Player {
         return idPlayer;
     }
 
-    /** Décrémente nbAction de 1 (utilisé par le contrôleur JavaFX après un drag and drop). */
     public void decrementAction() {
         if (this.nbAction > 0) {
             this.nbAction--;
@@ -76,12 +75,30 @@ public class Player {
         if (this.nbAction < 1) {
             System.out.println("You dont have any actions !");
             return false;
-        } else {
-            Tiles tile = this.tilesRack.getTiles().get(tileIndex);
-            board.setPositionnedTile(x, y, tile);
-            this.tilesRack.rmTile(tileIndex);
         }
+
+        if (tileIndex < 0 || tileIndex >= this.tilesRack.getTiles().size()) {
+            System.out.println("Invalid tile index !");
+            return false;
+        }
+
+        Tiles tile = this.tilesRack.getTiles().get(tileIndex);
+
+        if (!board.isValidPlacement(x, y, tile)) {
+            System.out.println("Invalid placement !");
+            return false;
+        }
+
+        board.setPositionnedTile(x, y, tile);
+        this.tilesRack.rmTile(tileIndex);
+        this.tilesRack.pick();
         this.nbAction--;
+
+        if (board.getPosition(x, y).getType() == Type.SUN) {
+            this.nbAction += 2;
+            System.out.println("SUN BONUS ! +2 actions");
+        }
+
         return true;
     }
 }

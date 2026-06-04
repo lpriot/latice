@@ -1,6 +1,7 @@
 package latice.controller;
 
 import javafx.fxml.FXML;
+import javafx.scene.control.Label;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.input.*;
@@ -12,27 +13,27 @@ import java.util.List;
 
 public class LaticeGameController {
 
-    // --- Rack du joueur 1 ---
     @FXML private ImageView rackCard1;
     @FXML private ImageView rackCard2;
     @FXML private ImageView rackCard3;
     @FXML private ImageView rackCard4;
     @FXML private ImageView rackCard5;
 
-    // --- Plateau ---
+    @FXML private Label lblRoundValue;
+    @FXML private Label lblPlayerValue;
+    @FXML private Label lblActionValue;
+    @FXML private Label lblPointsValue;
+    @FXML private Label lblDeckValue;
+
     @FXML private GridPane gameGrid;
 
-    // --- Format de données pour le drag and drop ---
     private static final DataFormat TILE_FORMAT = new DataFormat("latice/tile-index");
 
-    // --- Modèle ---
     private Player player1;
     private Player player2;
     private Player currentPlayer;
 
-    // --- État du mode play ---
-    // Passe à true après clic sur btnPlay si nbAction >= 1
-    // Repasse à false dès qu'une tuile est posée
+    private int round = 1;
     private boolean playMode = false;
 
     @FXML
@@ -53,10 +54,24 @@ public class LaticeGameController {
         currentPlayer = player1;
 
         displayRack(currentPlayer.getTilesRack().getTiles());
+        updateRightPanel();
         setupBoardTargets();
     }
 
-    // ===================== BOUTON PLAY =====================
+    private void updateRightPanel() {
+        lblRoundValue.setText(String.valueOf(round));
+        lblPlayerValue.setText("Player " + currentPlayer.getIdPlayer());
+        lblActionValue.setText(String.valueOf(currentPlayer.getNbAction()));
+        lblPointsValue.setText(String.valueOf(currentPlayer.getPoints()));
+        lblDeckValue.setText(String.valueOf(currentPlayer.getTilesRack().getDeck().getTilesNumber()));
+    }
+
+    private void nextPlayer() {
+        currentPlayer = (currentPlayer == player1) ? player2 : player1;
+        round++;
+        displayRack(currentPlayer.getTilesRack().getTiles());
+        updateRightPanel();
+    }
 
     @FXML
     private void onBtnPlay() {
@@ -68,7 +83,26 @@ public class LaticeGameController {
         }
     }
 
-    // ===================== AFFICHAGE RACK =====================
+    @FXML
+    private void onBuy() {
+        if (currentPlayer.buy()) {
+            updateRightPanel();
+        }
+    }
+
+    @FXML
+    private void onExchange() {
+        if (currentPlayer.exchange()) {
+            displayRack(currentPlayer.getTilesRack().getTiles());
+            updateRightPanel();
+        }
+    }
+
+    @FXML
+    private void onPass() {
+        currentPlayer.pass();
+        nextPlayer();
+    }
 
     private void displayRack(ArrayList<Tiles> tiles) {
         List<ImageView> slots = List.of(rackCard1, rackCard2, rackCard3, rackCard4, rackCard5);
@@ -98,8 +132,6 @@ public class LaticeGameController {
             .forEach(s -> s.setStyle(""));
     }
 
-    // ===================== SOURCE DU DRAG =====================
-
     private void setupDragSource(ImageView iv, int tileIndex) {
         iv.setOnDragDetected(event -> {
             if (!playMode) {
@@ -116,8 +148,6 @@ public class LaticeGameController {
             event.consume();
         });
     }
-
-    // ===================== CIBLES DU DRAG =====================
 
     private void setupBoardTargets() {
         gameGrid.getChildren().forEach(node -> {
@@ -165,6 +195,7 @@ public class LaticeGameController {
                             currentPlayer.decrementAction();
 
                             displayRack(currentPlayer.getTilesRack().getTiles());
+                            updateRightPanel();
 
                             playMode = false;
                             clearRackHighlight();
@@ -179,8 +210,6 @@ public class LaticeGameController {
             }
         });
     }
-
-    // ===================== UTILITAIRES =====================
 
     private Image loadTileImage(Tiles tile) {
         String imagePath = "/latice/view/tile/" + getImageName(tile);
