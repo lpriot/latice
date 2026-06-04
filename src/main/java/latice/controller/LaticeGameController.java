@@ -224,13 +224,48 @@ public class LaticeGameController {
 
     private String getColorCode(TileColors color) {
         switch (color) {
-            case GREEN:   return "g";
-            case MAGENTA: return "m";
-            case NAVY:    return "n";
-            case RED:     return "r";
-            case TEAL:    return "t";
-            case YELLOW:  return "y";
-            default: throw new IllegalArgumentException("Couleur inconnue : " + color);
+        case GREEN:   return "g";
+        case MAGENTA: return "m";
+        case NAVY:    return "n";
+        case RED:     return "r";
+        case TEAL:    return "t";
+        case YELLOW:  return "y";
+        default: throw new IllegalArgumentException("unknown colour : " + color);
         }
     }
+    @FXML
+    private void onPlay() {
+
+        int x = 4;
+        int y = 4;
+        int tileIndex = 0;
+
+        boolean ok = currentPlayer.play(x, y, board, tileIndex);
+
+        if (ok) {
+            nextPlayer();
+        }
+    }
+
+    @FXML
+    private void onBuy() {
+        if (currentPlayer.buy()) {
+            updateRightPanel();
+        }
+    }
+
+    @FXML
+    private void onExchange() {
+        if (currentPlayer.exchange()) {
+            displayRack(currentPlayer.getTilesRack().getTiles());
+            updateRightPanel();
+        }
+    }
+
+    @FXML
+    private void onPass() {
+        currentPlayer.pass();
+        nextPlayer();
+    }
+   
 }

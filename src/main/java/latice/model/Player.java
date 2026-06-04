@@ -7,6 +7,7 @@ public class Player {
     private int idPlayer;
     private int nbAction;
 
+    
     public Player(TilesRack tilesRack, int points, int idPlayer) {
         this.tilesRack = tilesRack;
         this.points = points;
@@ -45,6 +46,20 @@ public class Player {
     }
 
     public boolean exchange() {
+    
+    public boolean exchange() {
+        if (this.nbAction < 1) {
+            System.out.println("You dont have any actions !");
+            return false;
+        } else {
+            this.nbAction--; // (AJOUT 2 : on consomme une action)
+            this.tilesRack.fillRack();
+            System.out.println("Rack exchanged.");
+            return true;
+        }
+    }
+
+    public void pass() {
         if (this.nbAction < 1) {
             System.out.println("You dont have any actions !");
             return false;
@@ -59,6 +74,10 @@ public class Player {
         this.nbAction = 0;
     }
 
+        this.nbAction--; // (AJOUT 3 : on consomme une action)
+        System.out.println("Player " + idPlayer + " passes.");
+    }
+    
     public boolean buy() {
         int cost = 2;
         if (this.points < cost) {
@@ -93,6 +112,12 @@ public class Player {
         this.tilesRack.rmTile(tileIndex);
         this.tilesRack.pick();
         this.nbAction--;
+        
+        board.setPositionnedTile(x, y, tile);
+        this.tilesRack.rmTile(tileIndex);
+        this.tilesRack.pick(); 
+        
+        this.nbAction--; // (AJOUT 5 : on consomme une action pour jouer)
 
         if (board.getPosition(x, y).getType() == Type.SUN) {
             this.nbAction += 2;
