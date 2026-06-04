@@ -20,6 +20,31 @@ public class Arbiter {
 	public void setBoard(GameBoard board) {
 		this.board = board;
 	}
+	
+	public Boolean doesItWinBeforeEnd(Player player) {
+		int deckSizeOne = player.getTilesRack().getDeck().getTilesNumber();
+		int rackSizeOne = player.getTilesRack().getTiles().size();
+		
+		if( (deckSizeOne == 0 )&&(rackSizeOne == 0)) {
+			return true;
+		}
+		else {
+			return false;
+		}
+	}
+	
+	public Player theWinnerIs(Player playerOne, Player playerTwo) {
+		int deckSizeOne = playerOne.getTilesRack().getDeck().getTilesNumber();
+		int rackSizeOne = playerOne.getTilesRack().getTiles().size();
+		int deckSizeTwo = playerTwo.getTilesRack().getDeck().getTilesNumber();
+		
+		if(( (deckSizeOne == 0 )&&(rackSizeOne == 0)) || (deckSizeOne < deckSizeTwo)) {
+			return playerOne;
+		}
+		else {
+			return playerTwo;
+		}
+	}
 
 	public void game() {
 		int cycle = 0;
