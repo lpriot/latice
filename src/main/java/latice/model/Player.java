@@ -98,13 +98,11 @@ public class Player {
         board.setPositionnedTile(x, y, tile);
         this.tilesRack.rmTile(tileIndex);
         this.tilesRack.pick();
-        this.nbAction--;
         
         board.setPositionnedTile(x, y, tile);
         this.tilesRack.rmTile(tileIndex);
         this.tilesRack.pick(); 
         
-        this.nbAction--; // (AJOUT 5 : on consomme une action pour jouer)
 
         if (board.getPosition(x, y).getType() == Type.SUN) {
             this.nbAction += 2;

@@ -162,8 +162,8 @@ public class LaticeGameController {
                     if (playMode
                             && event.getGestureSource() != cellIV
                             && event.getDragboard().hasContent(TILE_FORMAT)
-                            && cellIV.getUserData() == null) {
-                        event.acceptTransferModes(TransferMode.MOVE);
+                            && cellIV.getUserData() == null) {                  	
+                    		event.acceptTransferModes(TransferMode.MOVE);
                     }
                     event.consume();
                 });
@@ -185,9 +185,12 @@ public class LaticeGameController {
                 cellIV.setOnDragDropped(event -> {
                     Dragboard db = event.getDragboard();
                     boolean success = false;
+                    int tileIndex = (int) db.getContent(TILE_FORMAT);
+                    int row = gameGrid.getRowIndex(cellIV);
+                	int col = gameGrid.getColumnIndex(cellIV);
+                	Tiles currentTile = currentPlayer.getTilesRack().getTiles().get(tileIndex);
 
-                    if (playMode && db.hasContent(TILE_FORMAT)) {
-                        int tileIndex = (int) db.getContent(TILE_FORMAT);
+                    if (playMode && db.hasContent(TILE_FORMAT)&& board.isValidPlacement(col, row, currentTile)) {
                         ArrayList<Tiles> rack = currentPlayer.getTilesRack().getTiles();
 
                         if (tileIndex < rack.size()) {
@@ -197,6 +200,7 @@ public class LaticeGameController {
                             cellIV.setUserData(tile);
 
                             currentPlayer.getTilesRack().rmTile(tileIndex);
+                            currentPlayer.play(col, row, board, tileIndex);
                             currentPlayer.decrementAction();
 
                             displayRack(currentPlayer.getTilesRack().getTiles());
@@ -204,8 +208,12 @@ public class LaticeGameController {
 
                             playMode = false;
                             clearRackHighlight();
+                            
 
-                            success = true;
+                        	
+                        	success =true;
+                        	
+
                         } 
                     }
 
