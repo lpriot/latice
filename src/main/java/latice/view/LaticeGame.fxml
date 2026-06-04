@@ -431,7 +431,7 @@
    <top>
       <HBox alignment="CENTER" prefHeight="75.0" prefWidth="700.0" spacing="100.0" BorderPane.alignment="CENTER">
          <children>
-            <Label fx:id="lblPlayer1" text="pj1">
+            <Label fx:id="lblPlayer1" text="Player 1">
                <font>
                   <Font size="20.0" />
                </font>
@@ -441,7 +441,7 @@
                   <Font name="System Bold" size="25.0" />
                </font>
             </Label>
-            <Label fx:id="lblPlayer2" text="pj2">
+            <Label fx:id="lblPlayer2" text="Player 2">
                <font>
                   <Font size="20.0" />
                </font>
