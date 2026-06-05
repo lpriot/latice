@@ -90,6 +90,7 @@ public class LaticeGameController {
 
     @FXML
     private void onBuy() {
+        cancelPlayMode(); // annule le DnD si play était actif
         if (currentPlayer.buy()) {
             updateRightPanel();
         }
@@ -97,6 +98,7 @@ public class LaticeGameController {
 
     @FXML
     private void onExchange() {
+        cancelPlayMode(); // annule le DnD si play était actif
         if (currentPlayer.exchange()) {
             displayRack(currentPlayer.getTilesRack().getTiles());
             updateRightPanel();
@@ -105,6 +107,7 @@ public class LaticeGameController {
 
     @FXML
     private void onPass() {
+        cancelPlayMode(); // annule le DnD si play était actif
         currentPlayer.pass();
         nextPlayer();
     }
@@ -172,7 +175,22 @@ public class LaticeGameController {
                     if (playMode
                             && event.getDragboard().hasContent(TILE_FORMAT)
                             && cellIV.getUserData() == null) {
-                        cellIV.setStyle("-fx-effect: dropshadow(gaussian, gold, 10, 0.8, 0, 0);");
+
+                        Integer col = GridPane.getColumnIndex(cellIV);
+                        Integer row = GridPane.getRowIndex(cellIV);
+                        int x = (col == null) ? 0 : col;
+                        int y = (row == null) ? 0 : row;
+
+                        int tileIndex = (int) event.getDragboard().getContent(TILE_FORMAT);
+                        Tiles tile = currentPlayer.getTilesRack().getTiles().get(tileIndex);
+
+                        if (board.isValidPlacement(x, y, tile)) {
+                            cellIV.setStyle("-fx-effect: dropshadow(gaussian, limegreen, 10, 0.8, 0, 0);");
+                            System.out.println("Valid placement at (" + x + ", " + y + ")");
+                        } else {
+                            cellIV.setStyle("-fx-effect: dropshadow(gaussian, red, 10, 0.8, 0, 0);");
+                            System.out.println("Invalid placement at (" + x + ", " + y + ")");
+                        }
                     }
                     event.consume();
                 });
@@ -260,6 +278,8 @@ public class LaticeGameController {
         }
     }
 
-
-   
+    private void cancelPlayMode() {
+    	playMode = false;
+    	clearRackHighlight();
+    }
 }
