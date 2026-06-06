@@ -33,7 +33,7 @@ public class GameBoard {
     }*/
     
     public Position getPosition(int x, int y) {
-        return matrice[y * widthSize + x];
+        return matrice[x * widthSize + y];
     }
 
     private boolean isForbidden(int i) {
@@ -107,7 +107,7 @@ public class GameBoard {
     }
     
     public void setPositionnedTile(int x,int y,Tiles tile) {
-    	Position p = matrice [y * widthSize + x];
+    	Position p = matrice [x * widthSize + y];
     	
     	p.setTile(tile);
     }
@@ -119,7 +119,7 @@ public class GameBoard {
     	return true;
     }
 		public boolean canPlaceTile(int x, int y, Tiles tiles) {
-			Position p = getPosition(x, y);
+			Position p = getPosition(x,y);
 			
 			if (p.haveTile()) {
 				System.out.println("Case already occupied!");
@@ -131,30 +131,31 @@ public class GameBoard {
 			//up 
 			if (y > 0) {
 				Position up = getPosition(x,y -1);
-				if (up.haveTile() && (up.getTile().getColors() == tiles.getColors() || up.getTile().getShapes() == tiles.getShapes()))
+				if (up.haveTile() && (up.getTile().getColors().name().equals(tiles.getColors().name()) || up.getTile().getShapes().name().equals(tiles.getShapes().name())))
 					match = true; 
 			}
 			//down
 			if (y < heightSize -1 ) {
 				Position down = getPosition(x,y +1);
-				if (down.haveTile() && (down.getTile().getColors() == tiles.getColors() || down.getTile().getShapes() == tiles.getShapes()))
+				if (down.haveTile() && (down.getTile().getColors().name().equals(tiles.getColors().name()) || down.getTile().getShapes().name().equals(tiles.getShapes().name())))
 					match = true; 
 			}
 			//left
 			if (x > 0 ) {
 				Position left = getPosition(x -1,y);
-				if (left.haveTile() && (left.getTile().getColors() == tiles.getColors() || left.getTile().getShapes() == tiles.getShapes()))
+				if (left.haveTile() && (left.getTile().getColors().name().equals(tiles.getColors().name()) || left.getTile().getShapes().name().equals(tiles.getShapes().name())))
 					match = true; 
 			}
 			//right
 			if (x < widthSize -1 ) {
 				Position right = getPosition(x +1 ,y);
-				if (right.haveTile() && (right.getTile().getColors() == tiles.getColors() || right.getTile().getShapes() == tiles.getShapes()))
+				if (right.haveTile() && (right.getTile().getColors().name().equals(tiles.getColors().name()) || right.getTile().getShapes().name().equals(tiles.getShapes().name())))
 					match = true; 
 			}
 			
 			return match;
 		}
+		
 		
 		public boolean isValidPlacement(int x, int y, Tiles tile) {
 			Position pos = getPosition(x, y);
