@@ -216,9 +216,10 @@ public class LaticeGameController {
 
                             cellIV.setImage(loadTileImage(tile));
                             cellIV.setUserData(tile);
+                            
 
-                            currentPlayer.getTilesRack().rmTile(tileIndex);
                             currentPlayer.play(col, row, board, tileIndex);
+                            currentPlayer.getTilesRack().rmTile(tileIndex);
                             currentPlayer.decrementAction();
 
                             displayRack(currentPlayer.getTilesRack().getTiles());
