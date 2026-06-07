@@ -171,7 +171,7 @@ public class LaticeGameController {
                     event.consume();
                 });
 
-                cellIV.setOnDragEntered(event -> {
+                cellIV.setOnDragEntered(event -> { 
                     if (playMode
                             && event.getDragboard().hasContent(TILE_FORMAT)
                             && cellIV.getUserData() == null) {
@@ -204,21 +204,24 @@ public class LaticeGameController {
                     Dragboard db = event.getDragboard();
                     boolean success = false;
                     int tileIndex = (int) db.getContent(TILE_FORMAT);
-                    int row = gameGrid.getRowIndex(cellIV);
-                	int col = gameGrid.getColumnIndex(cellIV);
+                    Integer col = GridPane.getColumnIndex(cellIV);
+                    Integer row = GridPane.getRowIndex(cellIV);
+                    int x = (col == null) ? 0 : col;
+                    int y = (row == null) ? 0 : row;
                 	Tiles currentTile = currentPlayer.getTilesRack().getTiles().get(tileIndex);
-
-                    if (playMode && db.hasContent(TILE_FORMAT)&& board.isValidPlacement(col, row, currentTile)) {
+                	
+                    if (playMode && db.hasContent(TILE_FORMAT)&& board.isValidPlacement(x, y, currentTile)) {
                         ArrayList<Tiles> rack = currentPlayer.getTilesRack().getTiles();
 
                         if (tileIndex < rack.size()) {
+                        	
                             Tiles tile = rack.get(tileIndex);
 
                             cellIV.setImage(loadTileImage(tile));
                             cellIV.setUserData(tile);
                             
 
-                            currentPlayer.play(col, row, board, tileIndex);
+                            currentPlayer.play(x, y, board, tileIndex);
                             currentPlayer.getTilesRack().rmTile(tileIndex);
                             currentPlayer.decrementAction();
 
