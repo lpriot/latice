@@ -99,10 +99,6 @@ public class Player {
         this.tilesRack.rmTile(tileIndex);
         this.tilesRack.pick();
         
-        board.setPositionnedTile(x, y, tile);
-        this.tilesRack.rmTile(tileIndex);
-        this.tilesRack.pick(); 
-        
 
         if (board.getPosition(x, y).getType() == Type.SUN) {
             this.points += 2;
