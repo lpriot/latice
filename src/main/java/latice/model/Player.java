@@ -105,7 +105,7 @@ public class Player {
         
 
         if (board.getPosition(x, y).getType() == Type.SUN) {
-            this.nbAction += 2;
+            this.points += 2;
             System.out.println("SUN BONUS ! +2 points");
         }
 
