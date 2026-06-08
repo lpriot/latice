@@ -22,7 +22,9 @@ public class ArbiterTest {
 		players.add(playerOne);
 		players.add(playerTwo);
 		
-		Arbiter arbiter = new Arbiter(players);
+		Arbiter arbiter = new Arbiter();
+		
+		arbiter.setPlayers(players);
 		
 		arbiter.game();
 	}
